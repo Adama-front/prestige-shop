@@ -87,11 +87,18 @@ Le contrat et le modèle de données MVP sont documentés dans [docs/backend-con
 ## État actuel et limites
 
 - Le panier est géré dans Redux en mémoire; il n’est pas persisté après rechargement.
-- Les commandes à livraison sont enregistrées côté serveur; les prix, frais et stocks sont validés par l’API.
+- Les commandes sont créées en attente. Après validation par la responsable, le client règle par Mobile Money et transmet sa référence; la responsable vérifie le transfert avant de lancer la préparation et l’expédition.
 - L’inscription, la connexion et les sessions cookie HTTPOnly sont implémentées; une base PostgreSQL configurée est requise.
 - Les données de promotions, de stock et de date d’ajout doivent venir du futur backend ou d’un contrat de données défini.
 - Les polices DM Sans et Syne sont déclarées comme préférences visuelles dans les styles, avec des polices système de repli. Les fichiers de police ne sont pas encore hébergés localement.
 
+## Mesures de sécurité
+
+- Les fichiers d’exemple ne contiennent que des identifiants fictifs. Les secrets réels doivent être configurés dans l’environnement d’exécution et tout secret déjà publié doit être révoqué puis remplacé.
+- Les mots de passe nouvellement créés doivent contenir au moins 12 caractères. Les connexions sont limitées par adresse réseau et identifiant; les inscriptions sont limitées par adresse réseau et email.
+- Les compteurs de limitation sont stockés dans PostgreSQL pour être partagés entre instances backend. Appliquer les migrations (`pnpm db:migrate:deploy`) avant le déploiement. Un limiteur au proxy ou à la passerelle reste utile contre le trafic volumétrique; cette couche doit remplacer les en-têtes d’adresse réseau transmis à l’application.
+- L’upload admin accepte au plus 3 images de 5 Mo chacune, avec une limite de taille appliquée au corps avant décodage et une validation de signature du format. Les URL d’image sont limitées à Cloudinary, Unsplash et l’hôte de remplacement.
+
 ## État du backend
 
-Les Route Handlers et la migration initiale sont en place. La migration reste à appliquer sur une base PostgreSQL configurée, et le catalogue doit être renseigné avec les données commerciales réelles avant publication.
+Les Route Handlers et migrations sont en place. Appliquer les migrations (`pnpm db:migrate:deploy`) sur une base PostgreSQL configurée, puis renseigner le portefeuille Mobile Money dans **Admin > Paramètres** avant de valider des commandes. Le catalogue doit aussi être renseigné avec les données commerciales réelles avant publication.

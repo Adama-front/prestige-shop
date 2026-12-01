@@ -3,11 +3,25 @@ import { apiError, validationError } from "@/infrastructure/api/responses";
 import { prisma } from "@/infrastructure/database/prisma";
 import { Prisma } from "@/generated/prisma/client";
 import { hashPassword } from "@/infrastructure/auth/passwords";
+import {
+  consumeRateLimit,
+  getClientIp,
+  rateLimitResponse,
+  rateLimitUnavailableResponse
+} from "@/infrastructure/security/rateLimit";
 import { NextResponse } from "next/server";
 
 export const runtime = "nodejs";
 
 export async function POST(request: Request) {
+  const ipLimit = await consumeRateLimit(
+    `auth-register:ip:${getClientIp(request)}`,
+    5,
+    60 * 60_000
+  );
+  if (ipLimit.unavailable) return rateLimitUnavailableResponse();
+  if (!ipLimit.allowed) return rateLimitResponse(ipLimit.retryAfterSeconds);
+
   let payload: unknown;
   try {
     payload = await request.json();
@@ -17,6 +31,16 @@ export async function POST(request: Request) {
 
   const parsed = registerRequestSchema.safeParse(payload);
   if (!parsed.success) return validationError(parsed.error.issues);
+
+  const emailLimit = await consumeRateLimit(
+    `auth-register:email:${parsed.data.email.toLowerCase()}`,
+    3,
+    60 * 60_000
+  );
+  if (emailLimit.unavailable) return rateLimitUnavailableResponse();
+  if (!emailLimit.allowed) {
+    return rateLimitResponse(emailLimit.retryAfterSeconds);
+  }
 
   const username = parsed.data.username.trim();
   const email = parsed.data.email.trim();

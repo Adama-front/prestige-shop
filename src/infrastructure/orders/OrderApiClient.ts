@@ -24,7 +24,23 @@ const orderSchema = z.object({
   subtotalXof: z.number().int().nonnegative(),
   shippingCostXof: z.number().int().nonnegative(),
   totalXof: z.number().int().nonnegative(),
-  paymentMethod: z.literal("cash_on_delivery"),
+  paymentMethod: z.enum(["mobile_money", "cash_on_delivery"]),
+  paymentStatus: z.enum([
+    "unpaid",
+    "reported",
+    "paid",
+    "rejected",
+    "not_required"
+  ]),
+  paymentReference: z.string().nullable(),
+  paymentSubmittedAt: z.string().datetime().nullable(),
+  paidAt: z.string().datetime().nullable(),
+  paymentDetails: z.object({
+    mobileMoneyProvider: z.string(),
+    mobileMoneyNumber: z.string(),
+    mobileMoneyAccountName: z.string(),
+    paymentInstructions: z.string()
+  }).nullable(),
   createdAt: z.string().datetime()
 });
 
@@ -62,7 +78,7 @@ export const createOrder = async (
       address: string;
       additionalInfo: string | null;
     };
-    paymentMethod: "cash_on_delivery";
+    paymentMethod: "mobile_money";
   },
   idempotencyKey: string
 ) => {

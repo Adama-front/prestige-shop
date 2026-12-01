@@ -20,7 +20,23 @@ export async function GET() {
     if (!user) return apiError("unauthenticated", "Connexion requise.", 401);
 
     const orders = await prismaOrderRepository.listForUser(user.id);
-    return NextResponse.json({ data: orders.map(toOrderDto) });
+    const hasConfirmedMobileMoneyOrder = orders.some(
+      (order) => order.status === "CONFIRMED" && order.paymentMethod === "MOBILE_MONEY"
+    );
+    const paymentDetails = hasConfirmedMobileMoneyOrder
+      ? await prisma.siteSetting.findUnique({
+          where: { id: 1 },
+          select: {
+            mobileMoneyProvider: true,
+            mobileMoneyNumber: true,
+            mobileMoneyAccountName: true,
+            paymentInstructions: true
+          }
+        })
+      : null;
+    return NextResponse.json({
+      data: orders.map((order) => toOrderDto(order, paymentDetails))
+    });
   } catch (error) {
     console.error("GET /api/v1/orders failed", error);
     return apiError("service_unavailable", "Les commandes sont indisponibles.", 503);

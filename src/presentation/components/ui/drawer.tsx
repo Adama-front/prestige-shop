@@ -42,7 +42,7 @@ const DrawerContent = React.forwardRef<
     <DrawerPrimitive.Content
       ref={ref}
       className={cn(
-        "fixed inset-y-0 right-0 z-50 flex h-full w-full max-w-lg flex-col rounded-l-2xl border-l border-[#E2E8F0] bg-white shadow-2xl focus:outline-none",
+        "fixed inset-y-0 right-0 z-50 flex h-full w-full max-w-lg flex-col rounded-l-2xl border-l border-line bg-white shadow-2xl focus:outline-none",
         className
       )}
       {...props}
@@ -58,7 +58,7 @@ const DrawerHeader = ({
   ...props
 }: React.HTMLAttributes<HTMLDivElement>) => (
   <div
-    className={cn("grid gap-1.5 border-b border-[#E2E8F0] px-6 py-4 text-left", className)}
+    className={cn("grid gap-1.5 border-b border-line px-6 py-4 text-left", className)}
     {...props}
   />
 );
@@ -69,7 +69,7 @@ const DrawerFooter = ({
   ...props
 }: React.HTMLAttributes<HTMLDivElement>) => (
   <div
-    className={cn("mt-auto flex flex-col gap-2 border-t border-[#E2E8F0] px-6 py-4 sm:flex-row sm:justify-end", className)}
+    className={cn("mt-auto flex flex-col gap-2 border-t border-line px-6 py-4 sm:flex-row sm:justify-end", className)}
     {...props}
   />
 );
@@ -81,7 +81,7 @@ const DrawerTitle = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <DrawerPrimitive.Title
     ref={ref}
-    className={cn("text-lg font-bold leading-none tracking-tight text-[#0F172A]", className)}
+    className={cn("text-lg font-bold leading-none tracking-tight text-ink", className)}
     {...props}
   />
 ));
@@ -93,7 +93,7 @@ const DrawerDescription = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <DrawerPrimitive.Description
     ref={ref}
-    className={cn("text-xs text-[#64748B]", className)}
+    className={cn("text-xs text-muted", className)}
     {...props}
   />
 ));

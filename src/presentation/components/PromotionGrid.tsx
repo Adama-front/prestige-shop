@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { motion, useReducedMotion } from "motion/react";
 import Image, { StaticImageData } from "next/image";
@@ -34,7 +34,7 @@ const PromotionCard = ({ promotion }: { promotion: Promotion }) => {
           <motion.span
             initial={{ scale: 0 }}
             animate={{ scale: 1 }}
-            className="bg-[var(--context-blue)] text-[#0F172A] rounded-md px-2 md:px-3 py-1.5 text-xs font-bold mb-2"
+            className="bg-[var(--context-blue)] text-ink rounded-md px-2 md:px-3 py-1.5 text-xs font-bold mb-2"
           >
             {promotion.discount}
           </motion.span>
@@ -47,7 +47,7 @@ const PromotionCard = ({ promotion }: { promotion: Promotion }) => {
         )}
         <Link
           href={promotion.link}
-          className="text-[#0F172A] font-bold bg-[#059669] rounded-md px-4 py-2 text-sm  transition-all duration-300 hover:bg-[#D1FAE5] hover:scale-105 flex items-center"
+          className="text-ink font-bold bg-primary rounded-md px-4 py-2 text-sm  transition-all duration-300 hover:bg-primary-soft hover:scale-105 flex items-center"
         >
           Shop Now
         </Link>
@@ -95,7 +95,7 @@ export default function PromotionGrid() {
 
   return (
     <section className="bg-white text-black py-12">
-      <div className="max-w-6xl mx-auto  px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="w-full flex flex-col items-center justify-center gap-y-6">
           <motion.div {...scrollReveal("up", prefersReducedMotion)} className="flex flex-col gap-y-2">
             {" "}

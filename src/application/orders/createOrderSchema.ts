@@ -18,7 +18,7 @@ export const createOrderSchema = z
       address: z.string().trim().min(1).max(200),
       additionalInfo: z.string().trim().max(500).nullable().optional()
     }),
-    paymentMethod: z.literal("cash_on_delivery")
+    paymentMethod: z.literal("mobile_money")
   })
   .superRefine(({ items }, context) => {
     const productIds = items.map(({ productId }) => productId);
@@ -32,3 +32,16 @@ export const createOrderSchema = z
   });
 
 export type CreateOrderInput = z.infer<typeof createOrderSchema>;
+
+export const submitPaymentReferenceSchema = z.object({
+  paymentReference: z
+    .string()
+    .trim()
+    .min(4, "La référence doit contenir au moins 4 caractères.")
+    .max(100, "La référence est trop longue.")
+    .regex(/^[A-Za-z0-9_./ -]+$/, "La référence contient des caractères invalides.")
+});
+
+export type SubmitPaymentReferenceInput = z.infer<
+  typeof submitPaymentReferenceSchema
+>;

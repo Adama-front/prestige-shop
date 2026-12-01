@@ -5,13 +5,21 @@ import { calculateShippingCost } from "@/application/cart/calculateShippingCost"
 const initialState = {
   items: [] as CartItem[],
   total: 0,
-  shippingCost: 0
+  shippingCost: 0,
+  defaultShippingCost: 2_000
 };
 
 const cartSlice = createSlice({
   name: "cart",
   initialState,
   reducers: {
+    setDefaultShippingCost: (state, action: PayloadAction<number>) => {
+      if (!Number.isSafeInteger(action.payload) || action.payload < 0) return;
+      state.defaultShippingCost = action.payload;
+      state.shippingCost = state.items.length
+        ? calculateShippingCost(state.total, state.defaultShippingCost)
+        : 0;
+    },
     hydrateCart: (state, action: PayloadAction<CartItem[]>) => {
       if (!Array.isArray(action.payload)) return;
 
@@ -46,7 +54,7 @@ const cartSlice = createSlice({
         0
       );
       state.shippingCost = state.items.length
-        ? calculateShippingCost(state.total)
+        ? calculateShippingCost(state.total, state.defaultShippingCost)
         : 0;
     },
     addToCart: (state, action: PayloadAction<AddCartItemInput>) => {
@@ -87,7 +95,7 @@ const cartSlice = createSlice({
 
       // Calculer les frais de livraison en fonction du total
       state.shippingCost = state.items.length
-        ? calculateShippingCost(state.total)
+        ? calculateShippingCost(state.total, state.defaultShippingCost)
         : 0;
     },
     removeFromCart: (state, action: PayloadAction<string>) => {
@@ -99,7 +107,7 @@ const cartSlice = createSlice({
 
       // Recalculer les frais de livraison
       state.shippingCost = state.items.length
-        ? calculateShippingCost(state.total)
+        ? calculateShippingCost(state.total, state.defaultShippingCost)
         : 0;
     },
     updateQuantity: (
@@ -116,7 +124,7 @@ const cartSlice = createSlice({
         );
 
         // Recalculer les frais de livraison
-        state.shippingCost = calculateShippingCost(state.total);
+        state.shippingCost = calculateShippingCost(state.total, state.defaultShippingCost);
       }
     },
     clearCart: (state) => {
@@ -129,6 +137,7 @@ const cartSlice = createSlice({
 
 export const {
   hydrateCart,
+  setDefaultShippingCost,
   addToCart,
   removeFromCart,
   updateQuantity,

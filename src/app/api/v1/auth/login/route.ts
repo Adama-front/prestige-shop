@@ -3,11 +3,22 @@ import { apiError, validationError } from "@/infrastructure/api/responses";
 import { prisma } from "@/infrastructure/database/prisma";
 import { createUserSession } from "@/infrastructure/auth/sessions";
 import { verifyPassword } from "@/infrastructure/auth/passwords";
+import {
+  consumeRateLimit,
+  getClientIp,
+  rateLimitResponse,
+  rateLimitUnavailableResponse
+} from "@/infrastructure/security/rateLimit";
 import { NextResponse } from "next/server";
 
 export const runtime = "nodejs";
 
 export async function POST(request: Request) {
+  const ip = getClientIp(request);
+  const ipLimit = await consumeRateLimit(`auth-login:ip:${ip}`, 30, 60_000);
+  if (ipLimit.unavailable) return rateLimitUnavailableResponse();
+  if (!ipLimit.allowed) return rateLimitResponse(ipLimit.retryAfterSeconds);
+
   let payload: unknown;
   try {
     payload = await request.json();
@@ -18,8 +29,18 @@ export async function POST(request: Request) {
   const parsed = loginRequestSchema.safeParse(payload);
   if (!parsed.success) return validationError(parsed.error.issues);
 
+  const identifier = parsed.data.username.toLowerCase();
+  const identifierLimit = await consumeRateLimit(
+    `auth-login:identifier:${identifier}`,
+    8,
+    15 * 60_000
+  );
+  if (identifierLimit.unavailable) return rateLimitUnavailableResponse();
+  if (!identifierLimit.allowed) {
+    return rateLimitResponse(identifierLimit.retryAfterSeconds);
+  }
+
   try {
-    const identifier = parsed.data.username.toLowerCase();
     const user = await prisma.user.findFirst({
       where: {
         OR: [

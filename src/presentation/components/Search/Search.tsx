@@ -25,6 +25,11 @@ const SearchPage = () => {
     if (status === "idle") dispatch(fetchProducts());
   }, [dispatch, status]);
 
+  useEffect(() => {
+    const query = new URLSearchParams(window.location.search).get("q");
+    if (query) setSearchQuery(query);
+  }, []);
+
   // Calcul du prix maximum
   useEffect(() => {
     if (products.length > 0) {
@@ -73,22 +78,22 @@ const SearchPage = () => {
     setSelectedCategory(category);
   };
 
-  if (status === "failed" && products.length === 0) return <div className="min-h-[50vh] flex flex-col items-center justify-center gap-3" role="alert"><p>{error || "Impossible de charger les produits."}</p><button onClick={() => dispatch(fetchProducts())} className="bg-[#059669] px-4 py-2 text-[#0F172A] rounded-md">Réessayer</button></div>;
+  if (status === "failed" && products.length === 0) return <div className="min-h-[50vh] flex flex-col items-center justify-center gap-3" role="alert"><p>{error || "Impossible de charger les produits."}</p><button onClick={() => dispatch(fetchProducts())} className="bg-primary px-4 py-2 text-ink rounded-md">Réessayer</button></div>;
   if (isLoading) {
     return <SearchSkeleton />;
   }
 
   return (
     <section className="pb-16 pt-32 bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {status === "failed" && products.length > 0 && (
-          <div className="mb-6 border border-[#E2E8F0] bg-[#F8FAFC] p-3 text-sm text-[#0F172A] rounded-lg" role="alert">
+          <div className="mb-6 border border-line bg-canvas p-3 text-sm text-ink rounded-lg" role="alert">
             <p>{error || "Impossible d’actualiser les produits."}</p>
-            <button type="button" onClick={() => dispatch(fetchProducts())} className="mt-2 font-semibold text-[#047857] underline">Réessayer</button>
+            <button type="button" onClick={() => dispatch(fetchProducts())} className="mt-2 font-semibold text-primary-hover underline">Réessayer</button>
           </div>
         )}
         <div className="flex w-full items-center justify-center">
-          <motion.h1 {...scrollReveal("up", prefersReducedMotion)} className="text-3xl md:text-5xl font-extrabold text-[#059669] mb-6 text-center ">
+          <motion.h1 {...scrollReveal("up", prefersReducedMotion)} className="text-3xl md:text-5xl font-extrabold text-primary mb-6 text-center ">
             Recherche Facile, Résultats Parfaits
           </motion.h1>
         </div>
@@ -100,7 +105,7 @@ const SearchPage = () => {
               className="lg:w-64 flex-shrink-0 lg:sticky lg:top-20 lg:self-start lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto"
             >
               <div className="bg-white p-4 shadow-md rounded-xl">
-                <h2 className="text-xl font-semibold text-[#059669] mb-4">
+                <h2 className="text-xl font-semibold text-primary mb-4">
                   Filtres
                 </h2>
 
@@ -112,7 +117,7 @@ const SearchPage = () => {
                     <select
                       value={selectedCategory}
                       onChange={(e) => handleCategoryChange(e.target.value)}
-                      className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#059669]"
+                      className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary"
                     >
                       {categories.map((category) => (
                         <option key={category} value={category}>
@@ -143,7 +148,7 @@ const SearchPage = () => {
                     <select
                       value={sortOption}
                       onChange={(e) => handleSortChange(e.target.value)}
-                      className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#059669]"
+                      className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary"
                     >
                       <option value="default">Par défaut</option>
                       <option value="price-low-high">Prix : croissant</option>
@@ -168,7 +173,7 @@ const SearchPage = () => {
                       placeholder="Rechercher un produit..."
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
-                      className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#059669] pl-10"
+                      className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary pl-10"
                     />
                     <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
                   </div>

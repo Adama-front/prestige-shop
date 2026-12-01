@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import { ChevronDown } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { scrollReveal } from "@/shared/motion/motionTokens";
@@ -15,7 +15,7 @@ const HeroPromos = () => {
 
   return (
     <section className="relative bgHeroPromos h-[80vh] md:h-screen w-full overflow-hidden flex items-center justify-center">
-      <motion.div {...scrollReveal("up", prefersReducedMotion)} className="flex items-center justify-center w-full h-full flex-col gap-y-4 text-center max-w-6xl mx-auto pt-24 md:pt-20  px-4 sm:px-6 lg:px-8">
+      <motion.div {...scrollReveal("up", prefersReducedMotion)} className="flex items-center justify-center w-full h-full flex-col gap-y-4 text-center mx-auto max-w-7xl pt-24 md:pt-20 px-4 sm:px-6 lg:px-8">
         <h1 className="text-4xl md:text-6xl font-bold text-white  max-w-4xl">
           Économisez Gros Aujourd&apos;hui !
         </h1>
@@ -29,7 +29,7 @@ const HeroPromos = () => {
         onClick={scrollToServices}
       >
         <span className="text-sm text-gray-400 mb-2">Découvrir</span>
-        <ChevronDown className="h-6 w-6 text-[#059669]" />
+        <ChevronDown className="h-6 w-6 text-primary" />
       </div>
     </section>
   );

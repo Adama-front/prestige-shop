@@ -4,6 +4,7 @@ import { ConfirmDialog } from "@/presentation/components/ui/ConfirmDialog";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { useSiteSettings } from "@/presentation/providers/SiteSettingsProvider";
 import {
   FolderTree,
   LayoutDashboard,
@@ -16,25 +17,31 @@ import {
   ShoppingBag,
   Store,
   Users,
-  X
+  X,
 } from "lucide-react";
 
 const NAV_ITEMS = [
-  { href: "/admin", label: "Vue d'ensemble", icon: LayoutDashboard, exact: true },
+  {
+    href: "/admin",
+    label: "Vue d'ensemble",
+    icon: LayoutDashboard,
+    exact: true,
+  },
   { href: "/admin/orders", label: "Commandes", icon: ShoppingBag },
   { href: "/admin/products", label: "Produits", icon: Package },
   { href: "/admin/categories", label: "Catégories", icon: FolderTree },
   { href: "/admin/customers", label: "Clients & Équipe", icon: Users },
-  { href: "/admin/settings", label: "Paramètres", icon: Settings }
+  { href: "/admin/settings", label: "Paramètres", icon: Settings },
 ];
 
 export default function AdminShell({
   username,
-  children
+  children,
 }: {
   username: string;
   children: React.ReactNode;
 }) {
+  const { storeName } = useSiteSettings();
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [collapsed, setCollapsed] = useState(false);
@@ -71,7 +78,7 @@ export default function AdminShell({
   };
 
   const renderSidebar = (isCompact: boolean) => (
-    <div className="flex h-full flex-col justify-between bg-[#111827] p-3 text-slate-300">
+    <div className="flex h-full flex-col justify-between bg-[#0F172A] p-3 text-slate-300">
       <div>
         <div
           className={`mb-6 flex items-center pt-1 ${
@@ -80,15 +87,15 @@ export default function AdminShell({
         >
           <Link
             href="/admin"
-            title="PrestigeShop Admin"
+            title={`${storeName} Admin`}
             className="flex items-center gap-3"
           >
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#059669] text-sm font-bold text-white shadow-md shadow-[#059669]/30">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary text-sm font-bold text-white shadow-md shadow-primary/30">
               PS
             </span>
             {!isCompact && (
               <div>
-                <p className="text-sm font-bold text-white">PrestigeShop</p>
+                <p className="text-sm font-bold text-white">{storeName}</p>
                 <p className="text-[11px] text-slate-400">Console Admin</p>
               </div>
             )}
@@ -132,7 +139,7 @@ export default function AdminShell({
                   isCompact ? "justify-center px-2" : "gap-3 px-3.5"
                 } ${
                   active
-                    ? "bg-[#10B981] font-semibold text-[#0F172A] shadow-sm"
+                    ? "bg-primary-bright font-semibold text-ink shadow-sm"
                     : "text-slate-400 hover:bg-white/5 hover:text-white"
                 }`}
               >
@@ -159,7 +166,7 @@ export default function AdminShell({
               <p className="truncate text-xs font-semibold text-white">
                 {username}
               </p>
-              <p className="text-[11px] text-[#10B981]">Administrateur</p>
+              <p className="text-[11px] text-primary-bright">Administrateur</p>
             </div>
           )}
         </div>
@@ -171,7 +178,7 @@ export default function AdminShell({
             isCompact ? "justify-center px-2" : "gap-2.5 px-3"
           }`}
         >
-          <Store className="h-4 w-4 shrink-0 text-[#10B981]" />
+          <Store className="h-4 w-4 shrink-0 text-primary-bright" />
           {!isCompact && <span>Voir la boutique</span>}
         </Link>
 
@@ -192,7 +199,7 @@ export default function AdminShell({
   );
 
   return (
-    <div className="min-h-screen bg-[#111827] text-[#0F172A]">
+    <div className="min-h-screen bg-[#0F172A] text-ink">
       {/* Modal de confirmation déconnexion */}
       <ConfirmDialog
         open={logoutOpen}
@@ -207,7 +214,7 @@ export default function AdminShell({
       />
 
       {/* Mobile Header */}
-      <header className="sticky top-0 z-30 flex items-center justify-between border-b border-white/10 bg-[#111827] px-4 py-3 text-white lg:hidden">
+      <header className="sticky top-0 z-30 flex items-center justify-between border-b border-white/10 bg-[#0F172A] px-4 py-3 text-white lg:hidden">
         <button
           type="button"
           onClick={() => setMobileOpen(true)}
@@ -216,7 +223,7 @@ export default function AdminShell({
         >
           <Menu className="h-5 w-5" />
         </button>
-        <span className="text-sm font-bold">PrestigeShop Admin</span>
+        <span className="text-sm font-bold">{storeName} Admin</span>
         <Link
           href="/"
           className="rounded-lg border border-white/15 px-2.5 py-1.5 text-xs font-medium text-slate-200"
@@ -232,13 +239,13 @@ export default function AdminShell({
             className="fixed inset-0 bg-black/60"
             onClick={() => setMobileOpen(false)}
           />
-          <aside className="relative z-50 w-64 bg-[#111827] shadow-2xl">
+          <aside className="relative z-50 w-64 bg-[#0F172A] shadow-2xl">
             {renderSidebar(false)}
           </aside>
         </div>
       )}
 
-      <div className="mx-auto flex min-h-screen max-w-[1640px]">
+      <div className="mx-auto flex min-h-screen max-w-7xl">
         {/* Desktop Collapsible Dark Sidebar */}
         <aside
           className={`sticky top-0 hidden h-screen shrink-0 transition-[width] duration-200 lg:block ${
@@ -250,7 +257,7 @@ export default function AdminShell({
 
         {/* Rounded White Workspace Canvas */}
         <div className="min-w-0 flex-1 p-0 lg:py-3 lg:pr-3">
-          <main className="min-h-full bg-[#F8FAFC] p-4 sm:p-6 lg:rounded-3xl lg:p-8">
+          <main className="min-h-full bg-canvas p-4 sm:p-6 lg:rounded-3xl lg:p-8">
             {children}
           </main>
         </div>

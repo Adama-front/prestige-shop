@@ -23,7 +23,7 @@ function AdminLoginForm() {
       const res = await fetch("/api/v1/admin/auth/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ username: identifier, password })
+        body: JSON.stringify({ username: identifier, password }),
       });
       const json = await res.json();
       if (!res.ok) {
@@ -32,7 +32,7 @@ function AdminLoginForm() {
       window.location.assign(safeReturnTo);
     } catch (err: unknown) {
       setError(
-        err instanceof Error ? err.message : "Impossible de se connecter."
+        err instanceof Error ? err.message : "Impossible de se connecter.",
       );
     } finally {
       setLoading(false);
@@ -41,9 +41,9 @@ function AdminLoginForm() {
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-[#0F172A] px-4 py-12">
-      <div className="w-full max-w-md rounded-3xl border border-white/10 bg-[#111827] p-8 shadow-2xl">
+      <div className="w-full max-w-md rounded-3xl border border-white/10 bg-[#0F172A] p-8 shadow-2xl">
         <div className="mb-6 flex flex-col items-center text-center">
-          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#059669] text-white shadow-lg shadow-[#059669]/25">
+          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary text-white shadow-lg shadow-primary/25">
             <ShieldCheck className="h-6 w-6" />
           </div>
           <h1 className="mt-4 text-xl font-bold text-white">
@@ -79,7 +79,7 @@ function AdminLoginForm() {
               value={identifier}
               onChange={(e) => setIdentifier(e.target.value)}
               placeholder="admin@exemple.com"
-              className="w-full rounded-xl border border-white/10 bg-white/5 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-[#10B981] focus:outline-none"
+              className="w-full rounded-xl border border-white/10 bg-white/5 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-primary-bright focus:outline-none"
             />
           </div>
 
@@ -98,14 +98,14 @@ function AdminLoginForm() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••••••"
-              className="w-full rounded-xl border border-white/10 bg-white/5 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-[#10B981] focus:outline-none"
+              className="w-full rounded-xl border border-white/10 bg-white/5 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-primary-bright focus:outline-none"
             />
           </div>
 
           <button
             type="submit"
             disabled={loading}
-            className="mt-2 flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#059669] px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-[#059669]/20 transition-colors hover:bg-[#047857] disabled:opacity-60"
+            className="mt-2 flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-primary px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-primary/20 transition-colors hover:bg-primary-hover disabled:opacity-60"
           >
             <Lock className="h-4 w-4" />
             <span>{loading ? "Vérification..." : "Accéder au Dashboard"}</span>

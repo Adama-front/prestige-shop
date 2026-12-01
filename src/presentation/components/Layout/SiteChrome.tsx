@@ -5,7 +5,9 @@ import { type ReactNode } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import Footer from "@/presentation/components/Layout/Footer";
 import Header from "@/presentation/components/Layout/Header";
+import WhatsAppContactButton from "@/presentation/components/Layout/WhatsAppContactButton";
 import { motionTokens } from "@/shared/motion/motionTokens";
+import { SiteSettingsProvider } from "@/presentation/providers/SiteSettingsProvider";
 
 /**
  * SiteChrome — layout shell pour les pages publiques.
@@ -24,11 +26,11 @@ export default function SiteChrome({ children }: { children: ReactNode }) {
 
   // Les pages admin et maintenance ont leur propre layout complet
   if (isAdminPage || isMaintenancePage) {
-    return <>{children}</>;
+    return <SiteSettingsProvider>{children}</SiteSettingsProvider>;
   }
 
   return (
-    <>
+    <SiteSettingsProvider>
       {!isAuthPage && <Header />}
       <AnimatePresence mode="wait" initial={false}>
         <motion.div
@@ -46,7 +48,8 @@ export default function SiteChrome({ children }: { children: ReactNode }) {
           {children}
         </motion.div>
       </AnimatePresence>
+      <WhatsAppContactButton />
       {!isAuthPage && <Footer />}
-    </>
+    </SiteSettingsProvider>
   );
 }

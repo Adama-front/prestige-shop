@@ -19,7 +19,15 @@ export const orderInclude = {
   }
 } as const;
 
-export const toOrderDto = (order: {
+export type MobileMoneyPaymentDetails = {
+  mobileMoneyProvider: string;
+  mobileMoneyNumber: string;
+  mobileMoneyAccountName: string;
+  paymentInstructions: string;
+};
+
+export const toOrderDto = (
+  order: {
   id: string;
   status: string;
   firstName: string;
@@ -33,6 +41,11 @@ export const toOrderDto = (order: {
   subtotalXof: number;
   shippingCostXof: number;
   totalXof: number;
+  paymentMethod: "CASH_ON_DELIVERY" | "MOBILE_MONEY";
+  paymentStatus: "UNPAID" | "REPORTED" | "PAID" | "REJECTED" | "NOT_REQUIRED";
+  paymentReference: string | null;
+  paymentSubmittedAt: Date | null;
+  paidAt: Date | null;
   createdAt: Date;
   items: Array<{
     productId: number | null;
@@ -42,7 +55,9 @@ export const toOrderDto = (order: {
     quantity: number;
     lineTotalXof: number;
   }>;
-}) => ({
+  },
+  paymentDetails: MobileMoneyPaymentDetails | null = null
+) => ({
   id: order.id,
   status: order.status.toLowerCase(),
   items: order.items.map((item) => ({
@@ -66,7 +81,15 @@ export const toOrderDto = (order: {
   subtotalXof: order.subtotalXof,
   shippingCostXof: order.shippingCostXof,
   totalXof: order.totalXof,
-  paymentMethod: "cash_on_delivery" as const,
+  paymentMethod: order.paymentMethod.toLowerCase(),
+  paymentStatus: order.paymentStatus.toLowerCase(),
+  paymentReference: order.paymentReference,
+  paymentSubmittedAt: order.paymentSubmittedAt?.toISOString() ?? null,
+  paidAt: order.paidAt?.toISOString() ?? null,
+  paymentDetails:
+    order.status === "CONFIRMED" && order.paymentMethod === "MOBILE_MONEY"
+      ? paymentDetails
+      : null,
   createdAt: order.createdAt.toISOString()
 });
 
@@ -87,6 +110,7 @@ export class PrismaOrderRepository {
           title: true,
           imageUrl: true,
           priceXof: true,
+          discountPercent: true,
           stock: true
         }
       });
@@ -103,10 +127,14 @@ export class PrismaOrderRepository {
             `Stock insuffisant pour « ${product.title} ».`
           );
         }
+        const unitPriceXof = Math.round(
+          (product.priceXof * (100 - product.discountPercent)) / 100
+        );
         return {
           product,
           quantity: item.quantity,
-          lineTotalXof: product.priceXof * item.quantity
+          unitPriceXof,
+          lineTotalXof: unitPriceXof * item.quantity
         };
       });
 
@@ -114,7 +142,14 @@ export class PrismaOrderRepository {
         (subtotal, item) => subtotal + item.lineTotalXof,
         0
       );
-      const shippingCostXof = calculateShippingCost(subtotalXof);
+      const siteSettings = await transaction.siteSetting.findUnique({
+        where: { id: 1 },
+        select: { defaultShippingCostXof: true }
+      });
+      const shippingCostXof = calculateShippingCost(
+        subtotalXof,
+        siteSettings?.defaultShippingCostXof
+      );
       if (
         !Number.isSafeInteger(subtotalXof) ||
         subtotalXof + shippingCostXof > 2_147_483_647
@@ -155,12 +190,14 @@ export class PrismaOrderRepository {
           subtotalXof,
           shippingCostXof,
           totalXof: subtotalXof + shippingCostXof,
+          paymentMethod: "MOBILE_MONEY",
+          paymentStatus: "UNPAID",
           items: {
-            create: orderItems.map(({ product, quantity, lineTotalXof }) => ({
+            create: orderItems.map(({ product, quantity, unitPriceXof, lineTotalXof }) => ({
               productId: product.id,
               productTitle: product.title,
               imageUrl: product.imageUrl,
-              unitPriceXof: product.priceXof,
+              unitPriceXof,
               quantity,
               lineTotalXof
             }))

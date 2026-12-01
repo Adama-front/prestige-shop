@@ -49,23 +49,23 @@ const ProductsPage = () => {
   if (status === "loading")
     return (
       <div className="flex justify-center items-center min-h-screen" role="status" aria-busy="true" aria-label="Chargement des produits">
-        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-[#059669]"></div>
+        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-primary"></div>
       </div>
     );
 
   if (status === "failed")
     return (
       <div className="flex justify-center items-center min-h-screen">
-        <div className="text-center text-[#0F172A]">
+        <div className="text-center text-ink">
           <p className="text-xl font-semibold">Erreur de chargement</p>
           <p className="text-gray-600">{error}</p>
-          <button onClick={() => dispatch(fetchProducts())} className="mt-4 bg-[#059669] px-4 py-2 text-[#0F172A]">Réessayer</button>
+          <button onClick={() => dispatch(fetchProducts())} className="mt-4 bg-primary px-4 py-2 text-ink">Réessayer</button>
         </div>
       </div>
     );
 
   return (
-    <div className="container mx-auto px-4 py-8">
+    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
       {/* Search and Filters Section */}
       <div className="mb-8 space-y-4">
         <div className="relative">
@@ -74,7 +74,7 @@ const ProductsPage = () => {
             placeholder="Rechercher un produit..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#059669] focus:border-transparent"
+            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
           />
           <svg
             className="absolute right-3 top-2.5 h-5 w-5 text-gray-400"
@@ -96,7 +96,7 @@ const ProductsPage = () => {
             onClick={() => setSelectedCategory(null)}
             className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
               !selectedCategory
-                ? "bg-[#059669] text-[#0F172A]"
+                ? "bg-primary text-ink"
                 : "bg-gray-100 text-gray-700 hover:bg-gray-200"
             }`}
           >
@@ -108,7 +108,7 @@ const ProductsPage = () => {
               onClick={() => handleCategoryClick(category)}
               className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
                 selectedCategory === category
-                  ? "bg-[#059669] text-[#0F172A]"
+                  ? "bg-primary text-ink"
                   : "bg-gray-100 text-gray-700 hover:bg-gray-200"
               }`}
             >
@@ -120,7 +120,7 @@ const ProductsPage = () => {
         <div className="flex justify-end">
           <select
             onChange={handleSortChange}
-            className="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#059669] focus:border-transparent"
+            className="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
           >
             <option value="">Trier par prix</option>
             <option value="price-low-high">Prix croissant</option>

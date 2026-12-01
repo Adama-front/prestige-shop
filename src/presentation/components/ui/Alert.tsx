@@ -23,9 +23,9 @@ const Alert = ({ message, type, duration = 3000, onClose }: AlertProps) => {
   if (!isVisible) return null;
 
   const bgColor = {
-    success: "bg-[#F1F5F9] text-[#0F172A] border-[#E2E8F0]",
+    success: "bg-surface-muted text-ink border-line",
     error: "bg-red-100 text-red-800 border-red-200",
-    info: "bg-[#F1F5F9] text-[#0F172A] border-[#E2E8F0]",
+    info: "bg-surface-muted text-ink border-line",
     warning: "bg-yellow-100 text-yellow-800 border-yellow-200"
   };
 
