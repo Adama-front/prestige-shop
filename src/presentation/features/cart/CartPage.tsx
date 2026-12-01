@@ -1,6 +1,7 @@
-﻿"use client";
-import { Suspense } from "react";
+"use client";
+import { Suspense, useState } from "react";
 import Alert from "@/presentation/components/ui/Alert";
+import { ConfirmDialog } from "@/presentation/components/ui/ConfirmDialog";
 import OptimizedImage from "@/presentation/components/ui/OptimizedImage";
 import {
   clearCart,
@@ -9,22 +10,20 @@ import {
 } from "@/application/cart/cartSlice";
 import { useAppDispatch, useAppSelector } from "@/application/store/hooks";
 import Link from "next/link";
-import { useState } from "react";
 import { formatXof } from "@/shared/utils/formatXof";
 import { motion, useReducedMotion } from "motion/react";
 import { scrollReveal } from "@/shared/motion/motionTokens";
 import { Minus, Plus } from "lucide-react";
 import {
   FREE_SHIPPING_THRESHOLD,
-  REDUCED_SHIPPING_COST,
-  REDUCED_SHIPPING_THRESHOLD,
-  STANDARD_SHIPPING_COST
+  REDUCED_SHIPPING_THRESHOLD
 } from "@/application/cart/calculateShippingCost";
 
 const CartContent = () => {
   const prefersReducedMotion = useReducedMotion();
   const dispatch = useAppDispatch();
-  const { items, total, shippingCost } = useAppSelector((state) => state.cart);
+  const { items, total, shippingCost, defaultShippingCost } = useAppSelector((state) => state.cart);
+  const reducedShippingCost = Math.round(defaultShippingCost / 2);
   const [alertInfo, setAlertInfo] = useState<{
     show: boolean;
     message: string;
@@ -75,9 +74,12 @@ const CartContent = () => {
     });
   };
 
+  const [clearDialogOpen, setClearDialogOpen] = useState(false);
+
   const handleClearCart = () => {
     dispatch(clearCart());
     setQuantityDrafts({});
+    setClearDialogOpen(false);
     setAlertInfo({
       show: true,
       message: "Votre panier a été vidé",
@@ -92,7 +94,7 @@ const CartContent = () => {
   if (items.length === 0) {
     return (
       <div className="flex w-full items-center bg-white text-black justify-center pt-28 pb-12">
-        <div className="flex w-full shadow-xl items-center justify-center flex-col gap-y-5 min-h-[70vh] max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex w-full shadow-xl items-center justify-center flex-col gap-y-5 min-h-[70vh] mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           {alertInfo.show && (
             <Alert
               message={alertInfo.message}
@@ -100,7 +102,7 @@ const CartContent = () => {
               onClose={() => setAlertInfo({ ...alertInfo, show: false })}
             />
           )}
-          <div className="md:w-28 md:h-28 w-20 h-20 bg-[#F1F5F9] rounded-full flex items-center justify-center">
+          <div className="md:w-28 md:h-28 w-20 h-20 bg-surface-muted rounded-full flex items-center justify-center">
             <svg
               className="md:w-16 md:h-16 w-10 h-10"
               viewBox="0 -0.5 32 32"
@@ -109,11 +111,11 @@ const CartContent = () => {
             >
               <path
                 d="M10.3147 30.9442C11.9424 30.9442 13.2618 29.6247 13.2618 27.9971C13.2618 26.3695 11.9424 25.05 10.3147 25.05C8.68712 25.05 7.36768 26.3695 7.36768 27.9971C7.36768 29.6247 8.68712 30.9442 10.3147 30.9442Z"
-                fill="#059669"
+                fill="var(--ds-color-primary)"
               />
               <path
                 d="M26.5232 30.9442C28.1509 30.9442 29.4703 29.6247 29.4703 27.9971C29.4703 26.3695 28.1509 25.05 26.5232 25.05C24.8956 25.05 23.5762 26.3695 23.5762 27.9971C23.5762 29.6247 24.8956 30.9442 26.5232 30.9442Z"
-                fill="#059669"
+                fill="var(--ds-color-primary)"
               />
               <path
                 fill-rule="evenodd"
@@ -141,8 +143,8 @@ const CartContent = () => {
                   y2="29.6608"
                   gradientUnits="userSpaceOnUse"
                 >
-                  <stop stop-color="#047857" />
-                  <stop offset="1" stop-color="#059669" />
+                  <stop stop-color="var(--ds-color-primary-hover)" />
+                  <stop offset="1" stop-color="var(--ds-color-primary)" />
                 </linearGradient>
               </defs>
             </svg>
@@ -154,7 +156,7 @@ const CartContent = () => {
             Parcourez notre sélection et trouvez les articles parfaits pour vous
             !
           </p>
-          <Link href="/#products" className="text-white cursor-pointer md:text-sm bg-[#059669] px-4 py-2 hover:bg-[#D1FAE5] transition-colors duration-300 flex items-center gap-2">
+          <Link href="/#products" className="text-white cursor-pointer md:text-sm bg-primary px-4 py-2 hover:bg-primary-soft transition-colors duration-300 flex items-center gap-2">
             Explorer nos produits
           </Link>
         </div>
@@ -164,6 +166,16 @@ const CartContent = () => {
 
   return (
     <>
+      <ConfirmDialog
+        open={clearDialogOpen}
+        onOpenChange={setClearDialogOpen}
+        title="Vider le panier ?"
+        description="Tous les articles présents dans votre panier seront supprimés. Cette action est irréversible."
+        confirmLabel="Vider le panier"
+        cancelLabel="Annuler"
+        variant="danger"
+        onConfirm={handleClearCart}
+      />
       {alertInfo.show && (
         <Alert
           message={alertInfo.message}
@@ -172,14 +184,14 @@ const CartContent = () => {
         />
       )}
       <section className="bg-white text-black pt-24 pb-12">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="w-full flex flex-col gap-y-6">
             <div className="flex w-full items-start justify-between">
               <motion.h2 {...scrollReveal("up", prefersReducedMotion)} className="text-2xl md:text-3xl font-bold text-gray-900">
                 Mon Panier
               </motion.h2>
               <button
-                onClick={handleClearCart}
+                onClick={() => setClearDialogOpen(true)}
                 className="bg-red-500 text-white font-bold hover:bg-red-600 cursor-pointer  text-xs md:text-sm p-2 transition-colors duration-300 flex items-center gap-x-1"
               >
                 <svg
@@ -200,7 +212,7 @@ const CartContent = () => {
             </div>
 
             {/* Information sur les frais de livraison */}
-            <motion.div {...scrollReveal("left", prefersReducedMotion)} className="bg-[#F1F5F9] px-2 py-4 md:p-4 mb-4">
+            <motion.div {...scrollReveal("left", prefersReducedMotion)} className="bg-surface-muted px-2 py-4 md:p-4 mb-4">
               <div className="flex items-start">
                 <div className="flex-shrink-0">
                   <svg
@@ -226,10 +238,10 @@ const CartContent = () => {
                         Livraison gratuite dès {formatXof(FREE_SHIPPING_THRESHOLD)}
                       </li>
                       <li>
-                        Frais de {formatXof(REDUCED_SHIPPING_COST)} dès {formatXof(REDUCED_SHIPPING_THRESHOLD)} et sous {formatXof(FREE_SHIPPING_THRESHOLD)}
+                        Frais de {formatXof(reducedShippingCost)} dès {formatXof(REDUCED_SHIPPING_THRESHOLD)} et sous {formatXof(FREE_SHIPPING_THRESHOLD)}
                       </li>
                       <li>
-                        Frais de {formatXof(STANDARD_SHIPPING_COST)} sous {formatXof(REDUCED_SHIPPING_THRESHOLD)}
+                        Frais de {formatXof(defaultShippingCost)} sous {formatXof(REDUCED_SHIPPING_THRESHOLD)}
                       </li>
                     </ul>
                   </div>
@@ -275,7 +287,7 @@ const CartContent = () => {
                                 <div className="ml-4">
                                   <Link
                                     href={`/products/${item.id}`}
-                                    className="text-sm font-medium text-gray-900 hover:text-[#059669] duration-300 transition-colors"
+                                    className="text-sm font-medium text-gray-900 hover:text-primary duration-300 transition-colors"
                                   >
                                     {item.name
                                       .split(" ")
@@ -292,13 +304,13 @@ const CartContent = () => {
                               {formatXof(item.price)}
                             </td>
                             <td className="px-6 py-4 whitespace-nowrap text-center">
-                              <div className="inline-flex h-10 items-center border border-[#E2E8F0] bg-white shadow-sm rounded-md overflow-hidden">
+                              <div className="inline-flex h-10 items-center border border-line bg-white shadow-sm rounded-md overflow-hidden">
                                 <button
                                   type="button"
                                   aria-label={`Diminuer la quantité de ${item.name}`}
                                   disabled={item.quantity <= 1}
                                   onClick={() => adjustQuantity(item.id, item.quantity, -1)}
-                                  className="flex h-full w-10 items-center justify-center bg-[#F1F5F9] text-gray-800 transition-colors hover:bg-[#D1FAE5] disabled:cursor-not-allowed disabled:opacity-40"
+                                  className="flex h-full w-10 items-center justify-center bg-surface-muted text-gray-800 transition-colors hover:bg-primary-soft disabled:cursor-not-allowed disabled:opacity-40"
                                 >
                                   <Minus aria-hidden="true" size={16} strokeWidth={2} />
                                 </button>
@@ -310,14 +322,14 @@ const CartContent = () => {
                                   value={quantityDrafts[item.id] ?? item.quantity}
                                   onChange={(e) => handleQuantityChange(item.id, e.target.value)}
                                   onBlur={() => handleQuantityBlur(item.id)}
-                                  className="h-full w-14 border-x border-[#E2E8F0] text-center text-sm font-medium text-gray-900 outline-none focus:ring-1 focus:ring-inset focus:ring-[#059669]"
+                                  className="h-full w-14 border-x border-line text-center text-sm font-medium text-gray-900 outline-none focus:ring-1 focus:ring-inset focus:ring-primary"
                                 />
                                 <button
                                   type="button"
                                   aria-label={`Augmenter la quantité de ${item.name}`}
                                   disabled={item.quantity >= Number.MAX_SAFE_INTEGER}
                                   onClick={() => adjustQuantity(item.id, item.quantity, 1)}
-                                  className="flex h-full w-10 items-center justify-center bg-[#F1F5F9] text-gray-800 transition-colors hover:bg-[#D1FAE5] disabled:cursor-not-allowed disabled:opacity-40"
+                                  className="flex h-full w-10 items-center justify-center bg-surface-muted text-gray-800 transition-colors hover:bg-primary-soft disabled:cursor-not-allowed disabled:opacity-40"
                                 >
                                   <Plus aria-hidden="true" size={16} strokeWidth={2} />
                                 </button>
@@ -382,10 +394,10 @@ const CartContent = () => {
                           Frais de livraison
                         </span>
                         {total < FREE_SHIPPING_THRESHOLD && (
-                          <div className="text-xs text-[#059669] mt-1">
+                          <div className="text-xs text-primary mt-1">
                             {total < REDUCED_SHIPPING_THRESHOLD ? (
                               <span>
-                                Ajoutez {formatXof(REDUCED_SHIPPING_THRESHOLD - total)} pour réduire les frais à {formatXof(REDUCED_SHIPPING_COST)}
+                                Ajoutez {formatXof(REDUCED_SHIPPING_THRESHOLD - total)} pour réduire les frais à {formatXof(reducedShippingCost)}
                               </span>
                             ) : (
                               <span>
@@ -412,17 +424,17 @@ const CartContent = () => {
                         <span className="text-lg font-semibold text-gray-900">
                           Total
                         </span>
-                        <span className="text-lg font-semibold text-[#059669]">
+                        <span className="text-lg font-semibold text-primary">
                           {formatXof(calculateTotal())}
                         </span>
                       </div>
                     </div>
                   </div>
                   <div className="mt-6 flex flex-col gap-y-3">
-                    <Link href="/checkout" className="w-full bg-[#059669] cursor-pointer text-white py-3 px-4 rounded-md hover:bg-[#D1FAE5] transition-colors duration-300 text-center">
+                    <Link href="/checkout" className="w-full bg-primary cursor-pointer text-white py-3 px-4 rounded-md hover:bg-primary-soft transition-colors duration-300 text-center">
                       Passer à la caisse
                     </Link>
-                    <Link href="/#products" className="w-full border border-[#059669] hover:border-[#047857] cursor-pointer text-[#059669] py-3 px-4 rounded-md hover:bg-[#D1FAE5] hover:text-white transition-colors duration-300 text-center">
+                    <Link href="/#products" className="w-full border border-primary hover:border-primary-hover cursor-pointer text-primary py-3 px-4 rounded-md hover:bg-primary-soft hover:text-white transition-colors duration-300 text-center">
                       Continuer les achats
                     </Link>
                   </div>

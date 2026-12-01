@@ -53,15 +53,15 @@ export default async function MaintenancePage() {
   const settings = await getSettings();
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-gradient-to-br from-[#F0FDF4] via-[#F8FAFC] to-[#ECFDF5] px-4">
+    <div className="flex min-h-screen flex-col items-center justify-center bg-gradient-to-br from-primary-subtle via-canvas to-primary-subtle px-4">
       {/* Card centrale */}
       <div className="w-full max-w-lg">
         {/* Logo / Badge */}
         <div className="mb-8 flex flex-col items-center gap-4">
           <div className="relative flex h-20 w-20 items-center justify-center">
             {/* Cercle animé */}
-            <span className="absolute inset-0  rounded-full bg-[#059669]/20" />
-            <span className="relative flex h-20 w-20 items-center justify-center rounded-full bg-[#059669] shadow-lg shadow-[#059669]/30">
+            <span className="absolute inset-0  rounded-full bg-primary/20" />
+            <span className="relative flex h-20 w-20 items-center justify-center rounded-full bg-primary shadow-lg shadow-primary/30">
               <Wrench className="h-9 w-9 text-white" />
             </span>
           </div>
@@ -71,41 +71,41 @@ export default async function MaintenancePage() {
         </div>
 
         {/* Card principale */}
-        <div className="overflow-hidden rounded-3xl border border-[#E2E8F0] bg-white shadow-xl">
+        <div className="overflow-hidden rounded-3xl border border-line bg-white shadow-xl">
           <div className="p-8 text-center">
-            <h1 className="text-2xl font-bold tracking-tight text-[#0F172A]">
+            <h1 className="text-2xl font-bold tracking-tight text-ink">
               {settings.storeName}
             </h1>
-            <p className="mt-1 text-sm font-medium text-[#059669]">
+            <p className="mt-1 text-sm font-medium text-primary">
               Nous serons bientôt de retour
             </p>
 
-            <p className="mt-5 text-sm leading-relaxed text-[#64748B]">
+            <p className="mt-5 text-sm leading-relaxed text-muted">
               {settings.maintenanceMessage}
             </p>
 
             {/* Séparateur */}
-            <div className="my-6 h-px w-full bg-[#E2E8F0]" />
+            <div className="my-6 h-px w-full bg-line" />
 
             {/* Infos de contact */}
-            <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-[#94A3B8]">
+            <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-placeholder">
               Besoin d&apos;aide urgente ?
             </p>
 
             <div className="flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
               <a
                 href={`mailto:${settings.supportEmail}`}
-                className="inline-flex items-center gap-2 rounded-xl border border-[#E2E8F0] px-4 py-2.5 text-sm font-medium text-[#0F172A] transition-colors hover:border-[#059669] hover:bg-[#F0FDF4] hover:text-[#059669]"
+                className="inline-flex items-center gap-2 rounded-xl border border-line px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:border-primary hover:bg-primary-subtle hover:text-primary"
               >
-                <Mail className="h-4 w-4 shrink-0 text-[#059669]" />
+                <Mail className="h-4 w-4 shrink-0 text-primary" />
                 {settings.supportEmail}
               </a>
 
               <a
                 href={`tel:${settings.supportPhone.replace(/\s/g, "")}`}
-                className="inline-flex items-center gap-2 rounded-xl border border-[#E2E8F0] px-4 py-2.5 text-sm font-medium text-[#0F172A] transition-colors hover:border-[#059669] hover:bg-[#F0FDF4] hover:text-[#059669]"
+                className="inline-flex items-center gap-2 rounded-xl border border-line px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:border-primary hover:bg-primary-subtle hover:text-primary"
               >
-                <Phone className="h-4 w-4 shrink-0 text-[#059669]" />
+                <Phone className="h-4 w-4 shrink-0 text-primary" />
                 {settings.supportPhone}
               </a>
             </div>

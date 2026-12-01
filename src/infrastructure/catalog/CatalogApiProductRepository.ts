@@ -12,6 +12,7 @@ const productDtoSchema = z.object({
     slug: z.string().min(1)
   }),
   imageUrl: z.string().url(),
+  images: z.array(z.string().url()).optional(),
   priceXof: z.number().int().nonnegative(),
   stock: z.number().int().nonnegative(),
   isNew: z.boolean().optional(),
@@ -43,7 +44,12 @@ const toProduct = (dto: ProductDto): Product => ({
   description: dto.description,
   category: dto.category.name,
   image: dto.imageUrl,
-  price: dto.priceXof,
+  images: dto.images && dto.images.length > 0 ? dto.images : [dto.imageUrl],
+  price:
+    dto.discountPercent === null
+      ? dto.priceXof
+      : Math.round(dto.priceXof * (100 - dto.discountPercent) / 100),
+  originalPrice: dto.discountPercent ? dto.priceXof : undefined,
   stock: dto.stock,
   isNew: dto.isNew,
   discount: dto.discountPercent ?? undefined,

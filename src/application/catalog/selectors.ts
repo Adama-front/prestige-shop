@@ -1,22 +1,20 @@
 import type { RootState } from "@/application/store/hooks";
+import { createSelector } from "@reduxjs/toolkit";
 
-export const selectPromotions = (state: RootState) =>
-  state.products.items.filter(
+const selectProducts = (state: RootState) => state.products.items;
+
+export const selectPromotions = createSelector([selectProducts], (products) =>
+  products.filter(
     (product) => product.discount !== undefined && product.discount > 0
-  );
+  )
+);
 
-export const selectNewArrivals = (state: RootState) => {
-  const flaggedNew = state.products.items.filter((product) => product.isNew);
-  const source =
-    flaggedNew.length > 0
-      ? flaggedNew
-      : state.products.items.filter((product) => Boolean(product.createdAt));
-
-  return source
-    .slice()
+export const selectNewArrivals = createSelector([selectProducts], (products) =>
+  products
+    .filter((product) => product.isNew === true)
     .sort(
       (first, second) =>
         new Date(second.createdAt ?? 0).getTime() -
         new Date(first.createdAt ?? 0).getTime()
-    );
-};
+    )
+);

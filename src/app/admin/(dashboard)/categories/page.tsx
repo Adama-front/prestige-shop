@@ -159,10 +159,10 @@ function CategoriesContent() {
       />
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-[#0F172A]">
+          <h1 className="text-2xl font-bold text-ink">
             Gestion des catégories
           </h1>
-          <p className="text-sm text-[#64748B]">
+          <p className="text-sm text-muted">
             Organisez votre catalogue en créant et modifiant vos catégories.
           </p>
         </div>
@@ -170,22 +170,22 @@ function CategoriesContent() {
         <button
           type="button"
           onClick={openCreateDrawer}
-          className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#059669] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#047857]"
+          className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-primary-hover"
         >
           <FolderPlus className="h-4 w-4" />
           <span>Nouvelle catégorie</span>
         </button>
       </div>
 
-      <div className="rounded-2xl border border-[#E2E8F0] bg-white p-4 shadow-sm">
+      <div className="rounded-2xl border border-line bg-white p-4 shadow-sm">
         <div className="relative w-full">
-          <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#64748B]" />
+          <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
           <input
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Rechercher une catégorie par nom ou slug..."
-            className="w-full rounded-xl border border-[#E2E8F0] py-2 pl-9 pr-3 text-sm focus:border-[#059669] focus:outline-none"
+            className="w-full rounded-xl border border-line py-2 pl-9 pr-3 text-sm focus:border-primary focus:outline-none"
           />
         </div>
       </div>
@@ -196,11 +196,11 @@ function CategoriesContent() {
         </div>
       )}
 
-      <div className="overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white shadow-sm">
+      <div className="overflow-hidden rounded-2xl border border-line bg-white shadow-sm">
         {loading ? (
           <div className="space-y-3 p-5" role="status" aria-label="Chargement des catégories">
             {Array.from({ length: 5 }, (_, i) => (
-              <div key={i} className="flex items-center justify-between gap-4 rounded-xl border border-[#F1F5F9] p-3">
+              <div key={i} className="flex items-center justify-between gap-4 rounded-xl border border-surface-muted p-3">
                 <Skeleton className="h-4 w-40 rounded-md" />
                 <Skeleton className="h-4 w-32 rounded-md" />
                 <Skeleton className="h-6 w-24 rounded-full" />
@@ -212,13 +212,13 @@ function CategoriesContent() {
             ))}
           </div>
         ) : categories.length === 0 ? (
-          <div className="p-8 text-center text-sm text-[#64748B]">
+          <div className="p-8 text-center text-sm text-muted">
             Aucune catégorie pour le moment.
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="border-b border-[#E2E8F0] bg-[#F8FAFC] text-xs uppercase text-[#64748B]">
+              <thead className="border-b border-line bg-canvas text-xs uppercase text-muted">
                 <tr>
                   <th className="px-4 py-3 font-semibold">Nom</th>
                   <th className="px-4 py-3 font-semibold">Slug</th>
@@ -226,7 +226,7 @@ function CategoriesContent() {
                   <th className="px-4 py-3 text-right font-semibold">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#F1F5F9]">
+              <tbody className="divide-y divide-surface-muted">
                 {categories
                   .filter(
                     (cat) =>
@@ -235,15 +235,15 @@ function CategoriesContent() {
                       cat.slug.toLowerCase().includes(query.toLowerCase())
                   )
                   .map((cat) => (
-                  <tr key={cat.id} className="hover:bg-[#F8FAFC]">
-                    <td className="px-4 py-3 font-semibold text-[#0F172A]">
+                  <tr key={cat.id} className="hover:bg-canvas">
+                    <td className="px-4 py-3 font-semibold text-ink">
                       {cat.name}
                     </td>
-                    <td className="px-4 py-3 font-mono text-xs text-[#64748B]">
+                    <td className="px-4 py-3 font-mono text-xs text-muted">
                       {cat.slug}
                     </td>
                     <td className="px-4 py-3">
-                      <span className="inline-flex rounded-full bg-[#F1F5F9] px-2.5 py-0.5 text-xs font-semibold text-[#0F172A]">
+                      <span className="inline-flex rounded-full bg-surface-muted px-2.5 py-0.5 text-xs font-semibold text-ink">
                         {cat.productsCount} produit(s)
                       </span>
                     </td>
@@ -252,7 +252,7 @@ function CategoriesContent() {
                         <button
                           type="button"
                           onClick={() => openEditDrawer(cat)}
-                          className="cursor-pointer rounded-xl border border-[#E2E8F0] p-2 text-[#0F172A] hover:bg-[#F1F5F9]"
+                          className="cursor-pointer rounded-xl border border-line p-2 text-ink hover:bg-surface-muted"
                           aria-label={`Modifier ${cat.name}`}
                         >
                           <Edit2 className="h-3.5 w-3.5" />
@@ -292,7 +292,7 @@ function CategoriesContent() {
             <form onSubmit={handleSubmit}>
               <div className="space-y-4 px-6 py-4">
                 <div>
-                  <label className="mb-1 block text-sm font-medium text-[#0F172A]">
+                  <label className="mb-1 block text-sm font-medium text-ink">
                     Nom de la catégorie
                   </label>
                   <input
@@ -301,12 +301,12 @@ function CategoriesContent() {
                     value={name}
                     onChange={(e) => handleNameChange(e.target.value)}
                     placeholder="Ex: Mode Homme"
-                    className="w-full rounded-xl border border-[#E2E8F0] px-3 py-2 text-sm focus:border-[#059669] focus:outline-none"
+                    className="w-full rounded-xl border border-line px-3 py-2 text-sm focus:border-primary focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="mb-1 block text-sm font-medium text-[#0F172A]">
+                  <label className="mb-1 block text-sm font-medium text-ink">
                     Slug URL
                   </label>
                   <input
@@ -318,7 +318,7 @@ function CategoriesContent() {
                       setSlug(e.target.value);
                     }}
                     placeholder="mode-homme"
-                    className="w-full rounded-xl border border-[#E2E8F0] px-3 py-2 font-mono text-sm focus:border-[#059669] focus:outline-none"
+                    className="w-full rounded-xl border border-line px-3 py-2 font-mono text-sm focus:border-primary focus:outline-none"
                   />
                 </div>
               </div>
@@ -327,7 +327,7 @@ function CategoriesContent() {
                 <DrawerClose asChild>
                   <button
                     type="button"
-                    className="cursor-pointer rounded-xl border border-[#E2E8F0] px-4 py-2 text-sm font-semibold text-[#0F172A] hover:bg-[#F1F5F9]"
+                    className="cursor-pointer rounded-xl border border-line px-4 py-2 text-sm font-semibold text-ink hover:bg-surface-muted"
                   >
                     Annuler
                   </button>
@@ -335,7 +335,7 @@ function CategoriesContent() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="cursor-pointer rounded-xl bg-[#059669] px-5 py-2 text-sm font-semibold text-white hover:bg-[#047857] disabled:opacity-60"
+                  className="cursor-pointer rounded-xl bg-primary px-5 py-2 text-sm font-semibold text-white hover:bg-primary-hover disabled:opacity-60"
                 >
                   {saving
                     ? "Enregistrement..."

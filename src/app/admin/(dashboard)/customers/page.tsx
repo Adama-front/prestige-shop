@@ -116,10 +116,10 @@ export default function AdminCustomersPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-[#0F172A]">
+          <h1 className="text-2xl font-bold text-ink">
             Clients &amp; Équipe Admin
           </h1>
-          <p className="text-sm text-[#64748B]">
+          <p className="text-sm text-muted">
             Consultez vos clients et ajoutez d&apos;autres gestionnaires sur le dashboard.
           </p>
         </div>
@@ -127,7 +127,7 @@ export default function AdminCustomersPage() {
         <button
           type="button"
           onClick={() => setDrawerOpen(true)}
-          className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#059669] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#047857]"
+          className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-primary-hover"
         >
           <UserPlus className="h-4 w-4" />
           <span>Ajouter un gestionnaire</span>
@@ -135,15 +135,15 @@ export default function AdminCustomersPage() {
       </div>
 
       {/* Full-width Search */}
-      <div className="rounded-2xl border border-[#E2E8F0] bg-white p-4 shadow-sm">
+      <div className="rounded-2xl border border-line bg-white p-4 shadow-sm">
         <div className="relative w-full">
-          <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#64748B]" />
+          <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
           <input
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Rechercher un client ou administrateur par nom ou email..."
-            className="w-full rounded-xl border border-[#E2E8F0] py-2 pl-9 pr-3 text-sm focus:border-[#059669] focus:outline-none"
+            className="w-full rounded-xl border border-line py-2 pl-9 pr-3 text-sm focus:border-primary focus:outline-none"
           />
         </div>
       </div>
@@ -154,11 +154,11 @@ export default function AdminCustomersPage() {
         </div>
       )}
 
-      <div className="overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white shadow-sm">
+      <div className="overflow-hidden rounded-2xl border border-line bg-white shadow-sm">
         {loading ? (
           <div className="space-y-3 p-5" role="status" aria-label="Chargement des clients">
             {Array.from({ length: 5 }, (_, i) => (
-              <div key={i} className="flex items-center justify-between gap-4 rounded-xl border border-[#F1F5F9] p-3">
+              <div key={i} className="flex items-center justify-between gap-4 rounded-xl border border-surface-muted p-3">
                 <div className="space-y-1.5">
                   <Skeleton className="h-4 w-32 rounded-md" />
                   <Skeleton className="h-3 w-44 rounded-md" />
@@ -171,13 +171,13 @@ export default function AdminCustomersPage() {
             ))}
           </div>
         ) : customers.length === 0 ? (
-          <div className="p-8 text-center text-sm text-[#64748B]">
+          <div className="p-8 text-center text-sm text-muted">
             Aucun utilisateur trouvé.
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="border-b border-[#E2E8F0] bg-[#F8FAFC] text-xs uppercase text-[#64748B]">
+              <thead className="border-b border-line bg-canvas text-xs uppercase text-muted">
                 <tr>
                   <th className="px-4 py-3 font-semibold">Utilisateur</th>
                   <th className="px-4 py-3 font-semibold">Rôle</th>
@@ -187,33 +187,33 @@ export default function AdminCustomersPage() {
                   <th className="px-4 py-3 text-right font-semibold">Gestion</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#F1F5F9]">
+              <tbody className="divide-y divide-surface-muted">
                 {customers.map((customer) => (
-                  <tr key={customer.id} className="hover:bg-[#F8FAFC]">
+                  <tr key={customer.id} className="hover:bg-canvas">
                     <td className="px-4 py-3">
-                      <p className="font-semibold text-[#0F172A]">
+                      <p className="font-semibold text-ink">
                         {customer.username}
                       </p>
-                      <p className="text-xs text-[#64748B]">{customer.email}</p>
+                      <p className="text-xs text-muted">{customer.email}</p>
                     </td>
                     <td className="px-4 py-3">
                       <span
                         className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-semibold ${
                           customer.role === "ADMIN"
-                            ? "bg-[#D1FAE5] text-[#047857]"
-                            : "bg-[#F1F5F9] text-[#0F172A]"
+                            ? "bg-primary-soft text-primary-hover"
+                            : "bg-surface-muted text-ink"
                         }`}
                       >
                         {customer.role === "ADMIN" ? "Admin" : "Client"}
                       </span>
                     </td>
-                    <td className="px-4 py-3 font-medium text-[#0F172A]">
+                    <td className="px-4 py-3 font-medium text-ink">
                       {customer.ordersCount}
                     </td>
-                    <td className="px-4 py-3 font-semibold text-[#0F172A]">
+                    <td className="px-4 py-3 font-semibold text-ink">
                       {formatXof(customer.totalSpentXof)}
                     </td>
-                    <td className="px-4 py-3 text-xs text-[#64748B]">
+                    <td className="px-4 py-3 text-xs text-muted">
                       {new Date(customer.createdAt).toLocaleDateString("fr-FR")}
                     </td>
                     <td className="px-4 py-3 text-right">
@@ -224,7 +224,7 @@ export default function AdminCustomersPage() {
                         className={`inline-flex cursor-pointer items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition-colors disabled:opacity-50 ${
                           customer.role === "ADMIN"
                             ? "border-red-200 text-red-600 hover:bg-red-50"
-                            : "border-[#E2E8F0] text-[#0F172A] hover:bg-[#F1F5F9]"
+                            : "border-line text-ink hover:bg-surface-muted"
                         }`}
                       >
                         {customer.role === "ADMIN" ? (
@@ -234,7 +234,7 @@ export default function AdminCustomersPage() {
                           </>
                         ) : (
                           <>
-                            <Shield className="h-3.5 w-3.5 text-[#059669]" />
+                            <Shield className="h-3.5 w-3.5 text-primary" />
                             <span>Nommer Admin</span>
                           </>
                         )}
@@ -262,7 +262,7 @@ export default function AdminCustomersPage() {
             <form onSubmit={handleCreateAdmin}>
               <div className="space-y-4 px-6 py-4">
                 <div>
-                  <label className="mb-1 block text-sm font-medium text-[#0F172A]">
+                  <label className="mb-1 block text-sm font-medium text-ink">
                     Nom d&apos;utilisateur
                   </label>
                   <input
@@ -272,12 +272,12 @@ export default function AdminCustomersPage() {
                     value={username}
                     onChange={(e) => setUsername(e.target.value)}
                     placeholder="Ex: gestionnaire01"
-                    className="w-full rounded-xl border border-[#E2E8F0] px-3 py-2 text-sm focus:border-[#059669] focus:outline-none"
+                    className="w-full rounded-xl border border-line px-3 py-2 text-sm focus:border-primary focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="mb-1 block text-sm font-medium text-[#0F172A]">
+                  <label className="mb-1 block text-sm font-medium text-ink">
                     Adresse email
                   </label>
                   <input
@@ -286,12 +286,12 @@ export default function AdminCustomersPage() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="manager@prestigeshop.ci"
-                    className="w-full rounded-xl border border-[#E2E8F0] px-3 py-2 text-sm focus:border-[#059669] focus:outline-none"
+                    className="w-full rounded-xl border border-line px-3 py-2 text-sm focus:border-primary focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="mb-1 block text-sm font-medium text-[#0F172A]">
+                  <label className="mb-1 block text-sm font-medium text-ink">
                     Mot de passe
                   </label>
                   <input
@@ -300,8 +300,8 @@ export default function AdminCustomersPage() {
                     minLength={6}
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    placeholder="Minimum 6 caractères"
-                    className="w-full rounded-xl border border-[#E2E8F0] px-3 py-2 text-sm focus:border-[#059669] focus:outline-none"
+                    placeholder="Minimum 12 caractères"
+                    className="w-full rounded-xl border border-line px-3 py-2 text-sm focus:border-primary focus:outline-none"
                   />
                 </div>
               </div>
@@ -310,7 +310,7 @@ export default function AdminCustomersPage() {
                 <DrawerClose asChild>
                   <button
                     type="button"
-                    className="cursor-pointer rounded-xl border border-[#E2E8F0] px-4 py-2 text-sm font-semibold text-[#0F172A] hover:bg-[#F1F5F9]"
+                    className="cursor-pointer rounded-xl border border-line px-4 py-2 text-sm font-semibold text-ink hover:bg-surface-muted"
                   >
                     Annuler
                   </button>
@@ -318,7 +318,7 @@ export default function AdminCustomersPage() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="cursor-pointer rounded-xl bg-[#059669] px-5 py-2 text-sm font-semibold text-white hover:bg-[#047857] disabled:opacity-60"
+                  className="cursor-pointer rounded-xl bg-primary px-5 py-2 text-sm font-semibold text-white hover:bg-primary-hover disabled:opacity-60"
                 >
                   {saving ? "Création..." : "Créer le gestionnaire"}
                 </button>

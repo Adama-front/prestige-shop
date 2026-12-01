@@ -6,6 +6,7 @@ const productSelect = {
   title: true,
   description: true,
   imageUrl: true,
+  images: true,
   priceXof: true,
   stock: true,
   isNew: true,
@@ -21,6 +22,7 @@ export const toPublicProduct = (product: {
   title: string;
   description: string;
   imageUrl: string;
+  images?: string[];
   priceXof: number;
   stock: number;
   isNew: boolean;
@@ -37,6 +39,10 @@ export const toPublicProduct = (product: {
     slug: product.category.slug
   },
   imageUrl: product.imageUrl,
+  images:
+    Array.isArray(product.images) && product.images.length > 0
+      ? product.images
+      : [product.imageUrl],
   priceXof: product.priceXof,
   stock: product.stock,
   isNew: product.isNew,
@@ -76,7 +82,7 @@ export class PrismaProductRepository {
           ? [{ priceXof: "desc" as const }, { id: "asc" as const }]
           : [{ createdAt: "desc" as const }, { id: "desc" as const }];
 
-    const [products, total] = await prisma.$transaction([
+    const [products, total] = await Promise.all([
       prisma.product.findMany({
         where,
         select: productSelect,

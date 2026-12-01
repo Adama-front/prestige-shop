@@ -73,7 +73,7 @@ export function ConfirmDialog({
             </div>
 
             <div className="min-w-0 flex-1 pt-0.5">
-              <Dialog.Title className="text-base font-semibold text-[#0F172A]">
+              <Dialog.Title className="text-base font-semibold text-ink">
                 {title}
               </Dialog.Title>
               <Dialog.Description className="mt-1 text-sm leading-relaxed text-slate-500">
@@ -88,7 +88,7 @@ export function ConfirmDialog({
               <button
                 type="button"
                 disabled={loading}
-                className="cursor-pointer rounded-xl border border-[#E2E8F0] px-4 py-2 text-sm font-semibold text-[#0F172A] transition-colors hover:bg-slate-50 disabled:opacity-50"
+                className="cursor-pointer rounded-xl border border-line px-4 py-2 text-sm font-semibold text-ink transition-colors hover:bg-slate-50 disabled:opacity-50"
               >
                 {cancelLabel}
               </button>
@@ -101,7 +101,7 @@ export function ConfirmDialog({
               className={`cursor-pointer rounded-xl px-5 py-2 text-sm font-semibold text-white transition-colors disabled:opacity-60 ${
                 variant === "danger"
                   ? "bg-rose-600 hover:bg-rose-700"
-                  : "bg-[#059669] hover:bg-[#047857]"
+                  : "bg-primary hover:bg-primary-hover"
               }`}
             >
               {loading ? "En cours..." : confirmLabel}

@@ -23,6 +23,15 @@ enum OrderStatus {
 
 enum PaymentMethod {
   CASH_ON_DELIVERY
+  MOBILE_MONEY
+}
+
+enum PaymentStatus {
+  UNPAID
+  REPORTED
+  PAID
+  REJECTED
+  NOT_REQUIRED
 }
 
 model User {
@@ -53,6 +62,14 @@ model Session {
   @@index([expiresAt])
 }
 
+model RateLimitBucket {
+  key     String   @id
+  count   Int
+  resetAt DateTime
+
+  @@index([resetAt])
+}
+
 model Category {
   id        Int       @id @default(autoincrement())
   name      String
@@ -64,9 +81,10 @@ model Category {
 model Product {
   id          Int         @id @default(autoincrement())
   categoryId  Int
-  title       String
-  description String
-  imageUrl    String
+  title           String
+  description     String
+  imageUrl        String
+  images          String[]    @default([])
   priceXof        Int
   stock           Int         @default(0)
   isPublished     Boolean     @default(false)
@@ -96,7 +114,11 @@ model Order {
   subtotalXof     Int
   shippingCostXof Int
   totalXof        Int
-  paymentMethod   PaymentMethod @default(CASH_ON_DELIVERY)
+  paymentMethod   PaymentMethod @default(MOBILE_MONEY)
+  paymentStatus   PaymentStatus @default(UNPAID)
+  paymentReference String?       @unique
+  paymentSubmittedAt DateTime?
+  paidAt          DateTime?
   idempotencyKey  String
   createdAt       DateTime      @default(now())
   updatedAt       DateTime      @updatedAt
@@ -132,5 +154,9 @@ model SiteSetting {
   defaultShippingCostXof Int      @default(2000)
   maintenanceMode        Boolean  @default(false)
   maintenanceMessage     String   @default("Notre boutique est actuellement en maintenance. Nous revenons très vite !")
+  mobileMoneyProvider   String   @default("")
+  mobileMoneyNumber     String   @default("")
+  mobileMoneyAccountName String  @default("")
+  paymentInstructions   String  @default("")
   updatedAt              DateTime @updatedAt
 }

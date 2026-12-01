@@ -48,16 +48,16 @@ const CardProduct = ({ product }: ProductCardProps) => {
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.25 }}
-        className="group flex flex-col rounded-2xl border border-[#E2E8F0] bg-white p-2.5 shadow-sm transition-all duration-300 hover:shadow-lg sm:p-3"
+        className="group flex flex-col rounded-2xl border border-line bg-white p-2.5 shadow-sm transition-all duration-300 hover:shadow-lg sm:p-3"
       >
-        <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-[#F8FAFC]">
+        <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-canvas">
           <Link
             href={`/products/${product.id}`}
             className="block h-full w-full"
             aria-label={`Voir ${product.title}`}
           >
             {imageUnavailable ? (
-              <span className="flex h-full w-full items-center justify-center text-[#64748B]">
+              <span className="flex h-full w-full items-center justify-center text-muted">
                 <ImageOff aria-hidden="true" size={28} strokeWidth={1.5} />
               </span>
             ) : (
@@ -81,7 +81,7 @@ const CardProduct = ({ product }: ProductCardProps) => {
                 </span>
               )}
               {product.isNew && (
-                <span className="rounded-lg bg-[#059669] px-2 py-0.5 text-[11px] font-bold text-white shadow-sm">
+                <span className="rounded-lg bg-primary px-2 py-0.5 text-[11px] font-bold text-white shadow-sm">
                   Nouveau
                 </span>
               )}
@@ -97,7 +97,7 @@ const CardProduct = ({ product }: ProductCardProps) => {
                 : `Ajouter ${product.title} aux favoris`
             }
             aria-pressed={isFavorite}
-            className="absolute right-2.5 top-2.5 z-10 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-white/95 text-[#0F172A] shadow-sm transition-all duration-200 hover:scale-105 hover:bg-white"
+            className="absolute right-2.5 top-2.5 z-10 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-white/95 text-ink shadow-sm transition-all duration-200 hover:scale-105 hover:bg-white"
           >
             <Heart
               aria-hidden="true"
@@ -105,7 +105,7 @@ const CardProduct = ({ product }: ProductCardProps) => {
               className={
                 isFavorite
                   ? "fill-rose-500 text-rose-500"
-                  : "text-[#0F172A]"
+                  : "text-ink"
               }
             />
           </button>
@@ -113,25 +113,28 @@ const CardProduct = ({ product }: ProductCardProps) => {
 
         <div className="mt-3 flex flex-col gap-0.5 px-1">
           <Link href={`/products/${product.id}`}>
-            <h2 className="truncate text-sm font-semibold text-[#0F172A] transition-colors group-hover:text-[#047857] sm:text-base">
+            <h2 className="truncate text-sm font-semibold text-ink transition-colors group-hover:text-primary-hover sm:text-base">
               {product.title}
             </h2>
           </Link>
-          <p className="truncate text-xs capitalize text-[#64748B]">
+          <p className="truncate text-xs capitalize text-muted">
             {product.category}
           </p>
         </div>
 
         <div className="mt-3 flex items-center justify-between gap-2 px-1 pb-0.5">
-          <p className="min-w-0 text-base font-bold text-[#0F172A] sm:text-lg">
-            {formatXof(product.price)}
-          </p>
+          <div className="min-w-0">
+            <p className="text-base font-bold text-ink sm:text-lg">{formatXof(product.price)}</p>
+            {product.originalPrice && product.originalPrice > product.price && (
+              <p className="text-xs text-muted line-through">{formatXof(product.originalPrice)}</p>
+            )}
+          </div>
 
           <button
             type="button"
             onClick={handleAddToCart}
             aria-label={`Ajouter ${product.title} au panier`}
-            className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-xl bg-[#059669] text-white shadow-sm transition-colors duration-200 hover:bg-[#047857]"
+            className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-xl bg-primary text-white shadow-sm transition-colors duration-200 hover:bg-primary-hover"
           >
             <ShoppingBag aria-hidden="true" size={18} />
           </button>

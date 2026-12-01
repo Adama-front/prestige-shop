@@ -1,98 +1,102 @@
-﻿import { ChevronRight, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowUpRight, MapPin } from "lucide-react";
 import Link from "next/link";
+import { useSiteSettings } from "@/presentation/providers/SiteSettingsProvider";
 
-const Footer = () => {
+const exploreLinks = [
+  { href: "/", label: "La boutique" },
+  { href: "/#newArrivals", label: "Nouveautés" },
+  { href: "/#promos", label: "Promotions" },
+  { href: "/about", label: "À propos" },
+];
+
+const informationLinks = [
+  { href: "/mentions-legales", label: "Mentions légales" },
+  { href: "/conditions", label: "Conditions générales" },
+  { href: "/politique", label: "Confidentialité" },
+];
+
+function FooterLinks({
+  title,
+  links,
+}: {
+  title: string;
+  links: Array<{ href: string; label: string }>;
+}) {
   return (
-    <footer className="left-0 right-0 bg-[#0F172A] text-[#F8FAFC] border-t border-[#E2E8F0]">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          <div className="flex flex-col items-start gap-y-4">
-            <div className="flex items-center gap-x-1">
-              <div className="w-7 h-7 md:w-9 md:h-9 bg-[#059669] text-[#0F172A] flex items-center justify-center rounded-md">
-                <svg
-                  className="w-5 h-5 md:w-7 md:h-7"
-                  aria-hidden="true"
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="24"
-                  height="24"
-                  fill="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    fillRule="evenodd"
-                    d="M14 7h-4v3a1 1 0 0 1-2 0V7H6a1 1 0 0 0-.997.923l-.917 11.924A2 2 0 0 0 6.08 22h11.84a2 2 0 0 0 1.994-2.153l-.917-11.924A1 1 0 0 0 18 7h-2v3a1 1 0 1 1-2 0V7Zm-2-3a2 2 0 0 0-2 2v1H8V6a4 4 0 0 1 8 0v1h-2V6a2 2 0 0 0-2-2Z"
-                    clipRule="evenodd"
-                  />
-                </svg>
-              </div>
-              <Link
-                href="/"
-                className="md:text-2xl text-xl font-bold text-[#059669]"
-              >
-                PrestigeShop{" "}
-              </Link>
-            </div>
-            <p className="text-xs md:text-sm">
-              Découvrez des produits de qualité aux meilleurs prix avec une
-              expérience d&apos;achat sécurisée.
+    <nav aria-label={title}>
+      <h2 className="mb-6 text-[11px] font-bold uppercase tracking-[0.18em] text-[var(--ds-color-primary-soft)]">
+        {title}
+      </h2>
+      <ul className="space-y-4">
+        {links.map((link) => (
+          <li key={link.href}>
+            <Link
+              href={link.href}
+              className="text-sm text-white/85 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+            >
+              {link.label}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
+export default function Footer() {
+  const { storeName, supportEmail } = useSiteSettings();
+  const wordmarkSize =
+    storeName.length > 10
+      ? "text-[clamp(2.75rem,6.5vw,6.5rem)]"
+      : "text-[clamp(4.5rem,13vw,10rem)]";
+
+  return (
+    <footer className="bg-[var(--ds-color-primary)] text-[var(--ds-color-canvas)]">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col gap-3 border-b border-white/20 py-5 text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--ds-color-primary-soft)] sm:flex-row sm:items-center sm:justify-between">
+          <span>{storeName} · La boutique en ligne</span>
+          <span className="inline-flex items-center gap-2">
+            <MapPin aria-hidden="true" className="h-3.5 w-3.5" />
+            Bondoukou, Côte d’Ivoire
+          </span>
+        </div>
+
+        <div className="grid gap-14 py-14 md:grid-cols-[minmax(0,1fr)_minmax(18rem,0.72fr)] md:gap-16 md:py-20">
+          <div className="max-w-2xl">
+            <Link
+              href="/"
+              aria-label={`${storeName}, accueil`}
+              className={`inline-block max-w-full break-words ${wordmarkSize} font-extrabold leading-[0.88] tracking-[-0.075em] text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-white`}
+            >
+              {storeName.toLowerCase()}
+              <span className="text-[var(--ds-color-primary-soft)]">.</span>
+            </Link>
+            <p className="mt-9 max-w-xl text-base leading-7 text-[var(--ds-color-primary-subtle)] sm:text-lg sm:leading-8">
+              Une sélection soignée, un accompagnement direct et une livraison
+              pensée pour votre quotidien.
             </p>
-            <p className="text-sm text-[#E2E8F0]">Réseaux sociaux bientôt disponibles</p>
+            <a
+              href={`mailto:${supportEmail}`}
+              className="mt-7 inline-flex border-b border-[var(--ds-color-primary-soft)]/70 pb-2 text-sm font-semibold text-white transition-colors hover:border-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+            >
+              {supportEmail}
+              <ArrowUpRight aria-hidden="true" className="ml-2 h-4 w-4" />
+            </a>
           </div>
-          <div className="flex flex-col items-start gap-y-4">
-          <h3 className="text-xl font-bold text-[#D1FAE5]">Liens Rapides</h3>
-            <ul className="space-y-2">
-              {[
-                { href: "/about", label: "À Propos" },
-                { href: "/contact", label: "Contact" },
-                { href: "/conditions", label: "Conditions d'Utilisation" },
-                { href: "/politique", label: "Politique de Confidentialité" }
-              ].map((item, index) => (
-                <li
-                  key={index}
-                  className="flex items-center group duration-300 transform transition-transform"
-                >
-                  <div className="hidden group-hover:flex duration-500">
-                    <ChevronRight />
-                  </div>
-                  <Link
-                    href={item.href}
-                    className="group-hover:translate-x-2 transition-transform duration-300 hover:text-[#D1FAE5]"
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="flex flex-col items-start gap-y-4">
-            <h3 className="text-xl font-bold text-[#D1FAE5]">Contactez-nous</h3>
-            <ul className="space-y-2">
-              <li className="flex items-center gap-2">
-                <Mail className="w-5 h-5 " />
-                Email:{" "}
-                <Link href="mailto:prestigeshop@gmail.com">
-                  prestigeshop@gmail.com
-                </Link>
-              </li>
-              <li className="flex items-center gap-2">
-                <Phone className="w-5 h-5" />
-                Téléphone: +225 05 85 58 98 12
-              </li>
-              <li className="flex items-center gap-2">
-                <MapPin className="w-5 h-5 " />
-                Adresse: Zanzan (Bondoukou)
-              </li>
-            </ul>
+
+          <div className="grid grid-cols-2 gap-8 pt-1 sm:gap-12 md:pt-2">
+            <FooterLinks title="Explorer" links={exploreLinks} />
+            <FooterLinks title="Informations" links={informationLinks} />
           </div>
         </div>
-        <div className="mt-8 pt-8 border-t border-white/20 text-center text-white/75">
+
+        <div className="flex flex-col gap-3 border-t border-white/20 py-6 text-[10px] font-medium uppercase tracking-[0.12em] text-[var(--ds-color-primary-soft)] sm:flex-row sm:items-center sm:justify-between">
           <p>
-            &copy; {new Date().getFullYear()} PrestigeShop. All rights reserved.
+            © {new Date().getFullYear()} {storeName}. Tous droits réservés.
           </p>
+          <p>Du commerce local, avec attention.</p>
         </div>
       </div>
     </footer>
   );
-};
-
-export default Footer;
+}

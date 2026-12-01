@@ -6,8 +6,10 @@ import { useParams, useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { scrollReveal } from "@/shared/motion/motionTokens";
+import { ProductDetailSkeleton } from "@/presentation/components/ui/ProductDetailSkeleton";
+import type { Product } from "@/domain/catalog/Product";
 
-const Detail = () => {
+const Detail = ({ initialProduct }: { initialProduct?: Product }) => {
   const { id } = useParams();
   const dispatch = useAppDispatch();
   const prefersReducedMotion = useReducedMotion();
@@ -23,46 +25,37 @@ const Detail = () => {
     }
   }, [dispatch, id]);
 
-  if (status === "loading")
-    return (
-      <div className="flex justify-center items-center min-h-screen">
-        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-[#059669]"></div>
-      </div>
-    );
+  if (!initialProduct && status === "loading") return <ProductDetailSkeleton />;
 
-  if (status === "failed")
+  if (!initialProduct && status === "failed")
     return (
-      <div className="min-h-screen flex flex-col gap-y-3 items-center justify-center w-full px-4 text-lg">
+      <div className="mx-auto flex min-h-screen max-w-7xl flex-col items-center justify-center gap-y-3 px-4 text-lg sm:px-6 lg:px-8">
         <p>Erreur : {error}</p>
         <button
           onClick={() => router.back()}
-          className="px-4 py-2 bg-[#059669] text-[#0F172A] duration-300 text-sm cursor-pointer rounded-md hover:bg-[#D1FAE5] transition-colors"
+          className="px-4 py-2 bg-primary text-ink duration-300 text-sm cursor-pointer rounded-md hover:bg-primary-soft transition-colors"
         >
           Retour
         </button>
       </div>
     );
 
-  if (!selectedProduct)
+  const product = initialProduct ?? selectedProduct;
+  if (!product)
     return (
-      <div className="min-h-screen flex items-center justify-center w-full px-4 text-lg">
+      <div className="mx-auto flex min-h-screen max-w-7xl items-center justify-center px-4 text-lg sm:px-6 lg:px-8">
         Produit introuvable
       </div>
     );
 
   return (
     <section className="bg-white text-black pt-24 pb-12">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="w-full flex flex-col items-center justify-center gap-y-6">
-          <div className="flex w-full items-center justify-center">
-            <motion.h2 {...scrollReveal("up", prefersReducedMotion)} className="text-2xl md:text-3xl font-bold text-center text-gray-900">
-              Tout Ce Que Vous Devez Savoir
-            </motion.h2>
-          </div>
           <div className="w-full flex items-start">
             <button
               onClick={() => router.back()}
-              className="md:px-3 md:py-2 py-1.5 px-2 flex items-center gap-x-1 justify-center bg-[#059669] text-[#0F172A] duration-300 text-xs md:text-sm cursor-pointer rounded-md hover:bg-[#D1FAE5] transition-colors"
+              className="md:px-3 md:py-2 py-1.5 px-2 flex items-center gap-x-1 justify-center bg-primary text-ink duration-300 text-xs md:text-sm cursor-pointer rounded-md hover:bg-primary-soft transition-colors"
             >
               <svg
                 className="md:w-6 md:h-6 w-5 h-5"
@@ -86,15 +79,10 @@ const Detail = () => {
           </div>
           <div className="w-full pt-5">
             <motion.div {...scrollReveal("right", prefersReducedMotion)} className="w-full">
-              <CardProductDetail product={selectedProduct} />
+              <CardProductDetail product={product} />
             </motion.div>
           </div>
 
-          {/* Section des commentaires */}
-          <motion.section {...scrollReveal("up", prefersReducedMotion)} className="mt-8 border-t border-[#E2E8F0] pt-6" aria-labelledby="reviews-title">
-            <h2 id="reviews-title" className="text-xl font-semibold text-[#0F172A]">Avis clients</h2>
-            <p className="mt-2 text-sm text-[#667069]">La consultation et la publication des avis seront disponibles après l’intégration du backend.</p>
-          </motion.section>
         </div>
       </div>
     </section>

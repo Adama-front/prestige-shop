@@ -75,13 +75,13 @@ export default function AdminOverviewPage() {
             <Skeleton className="h-4 w-72 rounded-md" />
           </div>
           <div className="flex gap-2.5">
-            <Skeleton className="h-10 w-36 rounded-xl bg-[#D1FAE5]/70" />
+            <Skeleton className="h-10 w-36 rounded-xl bg-primary-soft/70" />
             <Skeleton className="h-10 w-40 rounded-xl" />
           </div>
         </div>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {Array.from({ length: 4 }, (_, i) => (
-            <div key={i} className="rounded-2xl border border-[#E2E8F0] bg-white p-5 space-y-3">
+            <div key={i} className="rounded-2xl border border-line bg-white p-5 space-y-3">
               <div className="flex items-start justify-between">
                 <div className="space-y-2">
                   <Skeleton className="h-3.5 w-28 rounded-md" />
@@ -94,13 +94,13 @@ export default function AdminOverviewPage() {
           ))}
         </div>
         <div className="grid grid-cols-1 gap-6 xl:grid-cols-3">
-          <div className="rounded-2xl border border-[#E2E8F0] bg-white p-5 space-y-4 xl:col-span-2">
+          <div className="rounded-2xl border border-line bg-white p-5 space-y-4 xl:col-span-2">
             <Skeleton className="h-5 w-44 rounded-md" />
             {Array.from({ length: 5 }, (_, i) => (
               <Skeleton key={i} className="h-12 w-full rounded-xl" />
             ))}
           </div>
-          <div className="rounded-2xl border border-[#E2E8F0] bg-white p-5 space-y-3">
+          <div className="rounded-2xl border border-line bg-white p-5 space-y-3">
             <Skeleton className="h-5 w-40 rounded-md" />
             {Array.from({ length: 4 }, (_, i) => (
               <Skeleton key={i} className="h-14 w-full rounded-xl" />
@@ -125,7 +125,7 @@ export default function AdminOverviewPage() {
       value: formatXof(stats.totalRevenueXof),
       sub: `${stats.totalOrders} commande(s) au total`,
       icon: TrendingUp,
-      accent: "bg-[#ECFDF5] text-[#059669]"
+      accent: "bg-primary-subtle text-primary"
     },
     {
       label: "Commandes en attente",
@@ -154,8 +154,8 @@ export default function AdminOverviewPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-[#0F172A]">Vue d&apos;ensemble</h1>
-          <p className="text-sm text-[#64748B]">
+          <h1 className="text-2xl font-bold text-ink">Vue d&apos;ensemble</h1>
+          <p className="text-sm text-muted">
             Suivez vos ventes, commandes et catalogue en temps réel.
           </p>
         </div>
@@ -163,16 +163,16 @@ export default function AdminOverviewPage() {
         <div className="flex flex-wrap gap-2.5">
           <Link
             href="/admin/products?create=1"
-            className="inline-flex items-center gap-2 rounded-xl bg-[#059669] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#047857]"
+            className="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-primary-hover"
           >
             <PackagePlus className="h-4 w-4" />
             <span>Nouveau produit</span>
           </Link>
           <Link
             href="/admin/categories?create=1"
-            className="inline-flex items-center gap-2 rounded-xl border border-[#E2E8F0] bg-white px-4 py-2.5 text-sm font-semibold text-[#0F172A] transition-colors hover:bg-[#F1F5F9]"
+            className="inline-flex items-center gap-2 rounded-xl border border-line bg-white px-4 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-surface-muted"
           >
-            <FolderPlus className="h-4 w-4 text-[#059669]" />
+            <FolderPlus className="h-4 w-4 text-primary" />
             <span>Nouvelle catégorie</span>
           </Link>
         </div>
@@ -185,14 +185,14 @@ export default function AdminOverviewPage() {
           return (
             <div
               key={kpi.label}
-              className="rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-sm"
+              className="rounded-2xl border border-line bg-white p-5 shadow-sm"
             >
               <div className="flex items-start justify-between">
                 <div>
-                  <p className="text-xs font-medium uppercase tracking-wide text-[#64748B]">
+                  <p className="text-xs font-medium uppercase tracking-wide text-muted">
                     {kpi.label}
                   </p>
-                  <p className="mt-2 text-2xl font-bold text-[#0F172A]">
+                  <p className="mt-2 text-2xl font-bold text-ink">
                     {kpi.value}
                   </p>
                 </div>
@@ -200,7 +200,7 @@ export default function AdminOverviewPage() {
                   <Icon className="h-5 w-5" />
                 </span>
               </div>
-              <p className="mt-3 text-xs text-[#64748B]">{kpi.sub}</p>
+              <p className="mt-3 text-xs text-muted">{kpi.sub}</p>
             </div>
           );
         })}
@@ -210,89 +210,89 @@ export default function AdminOverviewPage() {
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <Link
           href="/admin/products?filter=new"
-          className="flex items-center justify-between rounded-2xl border border-[#E2E8F0] bg-white p-4 shadow-sm transition-colors hover:border-[#059669]"
+          className="flex items-center justify-between rounded-2xl border border-line bg-white p-4 shadow-sm transition-colors hover:border-primary"
         >
           <div className="flex items-center gap-3">
-            <span className="rounded-xl bg-[#ECFDF5] p-2.5 text-[#059669]">
+            <span className="rounded-xl bg-primary-subtle p-2.5 text-primary">
               <Sparkles className="h-5 w-5" />
             </span>
             <div>
-              <p className="text-sm font-semibold text-[#0F172A]">
+              <p className="text-sm font-semibold text-ink">
                 Gérer les Nouveautés
               </p>
-              <p className="text-xs text-[#64748B]">
+              <p className="text-xs text-muted">
                 {stats.newProducts} produit(s) marqué(s) comme nouveau
               </p>
             </div>
           </div>
-          <ArrowRight className="h-4 w-4 text-[#64748B]" />
+          <ArrowRight className="h-4 w-4 text-muted" />
         </Link>
 
         <Link
           href="/admin/products?filter=promo"
-          className="flex items-center justify-between rounded-2xl border border-[#E2E8F0] bg-white p-4 shadow-sm transition-colors hover:border-[#059669]"
+          className="flex items-center justify-between rounded-2xl border border-line bg-white p-4 shadow-sm transition-colors hover:border-primary"
         >
           <div className="flex items-center gap-3">
             <span className="rounded-xl bg-amber-50 p-2.5 text-amber-600">
               <Tag className="h-5 w-5" />
             </span>
             <div>
-              <p className="text-sm font-semibold text-[#0F172A]">
+              <p className="text-sm font-semibold text-ink">
                 Gérer les Promotions
               </p>
-              <p className="text-xs text-[#64748B]">
+              <p className="text-xs text-muted">
                 {stats.promoProducts} produit(s) en promotion
               </p>
             </div>
           </div>
-          <ArrowRight className="h-4 w-4 text-[#64748B]" />
+          <ArrowRight className="h-4 w-4 text-muted" />
         </Link>
       </div>
 
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-3">
         {/* Recent Orders */}
-        <div className="rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-sm xl:col-span-2">
+        <div className="rounded-2xl border border-line bg-white p-5 shadow-sm xl:col-span-2">
           <div className="mb-4 flex items-center justify-between">
-            <h2 className="text-base font-bold text-[#0F172A]">
+            <h2 className="text-base font-bold text-ink">
               Dernières commandes
             </h2>
             <Link
               href="/admin/orders"
-              className="text-xs font-semibold text-[#059669] hover:underline"
+              className="text-xs font-semibold text-primary hover:underline"
             >
               Tout voir
             </Link>
           </div>
 
           {stats.recentOrders.length === 0 ? (
-            <p className="py-8 text-center text-sm text-[#64748B]">
+            <p className="py-8 text-center text-sm text-muted">
               Aucune commande enregistrée pour le moment.
             </p>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
                 <thead>
-                  <tr className="border-b border-[#E2E8F0] text-xs uppercase text-[#64748B]">
+                  <tr className="border-b border-line text-xs uppercase text-muted">
                     <th className="pb-3 font-semibold">Client</th>
                     <th className="pb-3 font-semibold">Ville</th>
                     <th className="pb-3 font-semibold">Statut</th>
                     <th className="pb-3 text-right font-semibold">Total</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#F1F5F9]">
+                <tbody className="divide-y divide-surface-muted">
                   {stats.recentOrders.map((order) => {
                     const meta = ORDER_STATUS_META[order.status];
                     return (
-                      <tr key={order.id} className="hover:bg-[#F8FAFC]">
+                      <tr key={order.id} className="hover:bg-canvas">
                         <td className="py-3">
-                          <p className="font-medium text-[#0F172A]">
+                          <p className="font-medium text-ink">
                             {order.customerName}
                           </p>
-                          <p className="text-xs text-[#64748B]">
+                          <p className="text-xs text-muted">
                             {order.phone} · {order.itemsCount} article(s)
                           </p>
                         </td>
-                        <td className="py-3 text-[#64748B]">{order.city}</td>
+                        <td className="py-3 text-muted">{order.city}</td>
                         <td className="py-3">
                           <span
                             className={`inline-flex rounded-full border px-2.5 py-0.5 text-xs font-medium ${meta.badgeClass}`}
@@ -300,7 +300,7 @@ export default function AdminOverviewPage() {
                             {meta.label}
                           </span>
                         </td>
-                        <td className="py-3 text-right font-semibold text-[#0F172A]">
+                        <td className="py-3 text-right font-semibold text-ink">
                           {formatXof(order.totalXof)}
                         </td>
                       </tr>
@@ -313,22 +313,22 @@ export default function AdminOverviewPage() {
         </div>
 
         {/* Low Stock Alerts */}
-        <div className="rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-sm">
+        <div className="rounded-2xl border border-line bg-white p-5 shadow-sm">
           <div className="mb-4 flex items-center justify-between">
-            <h2 className="flex items-center gap-2 text-base font-bold text-[#0F172A]">
+            <h2 className="flex items-center gap-2 text-base font-bold text-ink">
               <AlertTriangle className="h-4 w-4 text-amber-500" />
               <span>Alertes stock faible</span>
             </h2>
             <Link
               href="/admin/products?filter=low-stock"
-              className="text-xs font-semibold text-[#059669] hover:underline"
+              className="text-xs font-semibold text-primary hover:underline"
             >
               Gérer
             </Link>
           </div>
 
           {stats.lowStockProducts.length === 0 ? (
-            <p className="py-8 text-center text-sm text-[#64748B]">
+            <p className="py-8 text-center text-sm text-muted">
               Tous vos produits ont un stock suffisant.
             </p>
           ) : (
@@ -336,13 +336,13 @@ export default function AdminOverviewPage() {
               {stats.lowStockProducts.map((product) => (
                 <div
                   key={product.id}
-                  className="flex items-center justify-between rounded-xl border border-[#F1F5F9] bg-[#F8FAFC] p-3"
+                  className="flex items-center justify-between rounded-xl border border-surface-muted bg-canvas p-3"
                 >
                   <div className="min-w-0 pr-3">
-                    <p className="truncate text-sm font-medium text-[#0F172A]">
+                    <p className="truncate text-sm font-medium text-ink">
                       {product.title}
                     </p>
-                    <p className="text-xs text-[#64748B]">
+                    <p className="text-xs text-muted">
                       {formatXof(product.priceXof)}
                     </p>
                   </div>

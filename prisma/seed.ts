@@ -10,6 +10,8 @@ interface SeedCategory {
     priceXof: number;
     stock: number;
     imageUrl: string;
+    isNew?: boolean;
+    discountPercent?: number;
   }[];
 }
 
@@ -24,6 +26,8 @@ const SEED_DATA: SeedCategory[] = [
           "Veste de costume élégante en laine mélangée, coupe moderne ajustée pour vos événements et rendez-vous professionnels.",
         priceXof: 55000,
         stock: 15,
+        isNew: true,
+        discountPercent: 12,
         imageUrl:
           "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=80"
       },
@@ -33,6 +37,7 @@ const SEED_DATA: SeedCategory[] = [
           "Chemise intemporelle tissée en pur coton égyptien, col soigné et finitions haut de gamme.",
         priceXof: 18500,
         stock: 25,
+        isNew: true,
         imageUrl:
           "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=800&q=80"
       },
@@ -42,6 +47,7 @@ const SEED_DATA: SeedCategory[] = [
           "Montre automatique de précision avec boîtier en acier inoxydable et bracelet en cuir véritable noir.",
         priceXof: 48000,
         stock: 12,
+        discountPercent: 15,
         imageUrl:
           "https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=800&q=80"
       },
@@ -66,6 +72,8 @@ const SEED_DATA: SeedCategory[] = [
           "Sublime robe longue en satin fluide émeraude, dos délicatement ouvert et tombé impérial.",
         priceXof: 38000,
         stock: 14,
+        isNew: true,
+        discountPercent: 20,
         imageUrl:
           "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=800&q=80"
       },
@@ -75,6 +83,7 @@ const SEED_DATA: SeedCategory[] = [
           "Sac cabas structuré en cuir grainé, finitions dorées et bandoulière amovible.",
         priceXof: 32000,
         stock: 20,
+        isNew: true,
         imageUrl:
           "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=800&q=80"
       },
@@ -93,6 +102,7 @@ const SEED_DATA: SeedCategory[] = [
           "Ensemble veste ceinturée et pantalon fluide assorti, idéal pour un look raffiné au quotidien.",
         priceXof: 45000,
         stock: 10,
+        isNew: true,
         imageUrl:
           "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80"
       }
@@ -108,6 +118,8 @@ const SEED_DATA: SeedCategory[] = [
           "Écouteurs intra-auriculaires avec réduction active de bruit, son spatial et 30h d'autonomie.",
         priceXof: 28000,
         stock: 35,
+        isNew: true,
+        discountPercent: 10,
         imageUrl:
           "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=800&q=80"
       },
@@ -117,6 +129,7 @@ const SEED_DATA: SeedCategory[] = [
           "Suivi cardiaque en continu, GPS intégré, suivi du sommeil et résistance à l'eau 5 ATM.",
         priceXof: 39500,
         stock: 22,
+        isNew: true,
         imageUrl:
           "https://images.unsplash.com/photo-1579586337278-3befd40fd17a?auto=format&fit=crop&w=800&q=80"
       },
@@ -183,6 +196,7 @@ const SEED_DATA: SeedCategory[] = [
           "Diffuseur d'huiles essentielles silencieux avec éclairage d'ambiance LED chaleureux.",
         priceXof: 22000,
         stock: 25,
+        discountPercent: 12,
         imageUrl:
           "https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=800&q=80"
       },
@@ -192,6 +206,7 @@ const SEED_DATA: SeedCategory[] = [
           "Lampe design en aluminium brossé, intensité variable et batterie rechargeable longue durée.",
         priceXof: 26000,
         stock: 18,
+        isNew: true,
         imageUrl:
           "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=800&q=80"
       },
@@ -237,7 +252,11 @@ async function seed() {
             priceXof: prod.priceXof,
             stock: prod.stock,
             imageUrl: prod.imageUrl,
-            isPublished: true
+            isPublished: true,
+            ...(prod.isNew !== undefined && { isNew: prod.isNew }),
+            ...(prod.discountPercent !== undefined && {
+              discountPercent: prod.discountPercent
+            })
           }
         });
       } else {
@@ -249,7 +268,9 @@ async function seed() {
             priceXof: prod.priceXof,
             stock: prod.stock,
             imageUrl: prod.imageUrl,
-            isPublished: true
+            isPublished: true,
+            isNew: prod.isNew ?? false,
+            discountPercent: prod.discountPercent ?? 0
           }
         });
       }
@@ -271,5 +292,5 @@ seed()
     process.exit(1);
   })
   .finally(async () => {
-    // Adapter PrismaPg
+    await prisma.$disconnect();
   });

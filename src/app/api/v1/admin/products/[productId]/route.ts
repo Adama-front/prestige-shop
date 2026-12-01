@@ -43,9 +43,19 @@ export async function PATCH(request: Request, { params }: RouteParams) {
       return apiError("product_not_found", "Produit introuvable.", 404);
     }
 
+    const updateData = {
+      ...parsed.data,
+      ...(parsed.data.images && parsed.data.images.length > 0
+        ? {
+            images: parsed.data.images.slice(0, 3),
+            imageUrl: parsed.data.imageUrl ?? parsed.data.images[0]
+          }
+        : {})
+    };
+
     const updated = await prisma.product.update({
       where: { id },
-      data: parsed.data,
+      data: updateData,
       include: {
         category: { select: { id: true, name: true, slug: true } }
       }

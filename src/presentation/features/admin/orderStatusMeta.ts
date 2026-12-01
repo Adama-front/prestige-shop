@@ -9,7 +9,7 @@ export const ORDER_STATUS_META: Record<
     badgeClass: "bg-amber-100 text-amber-800 border-amber-200"
   },
   CONFIRMED: {
-    label: "Confirmée",
+    label: "Paiement attendu",
     badgeClass: "bg-blue-100 text-blue-800 border-blue-200"
   },
   PROCESSING: {
@@ -22,7 +22,7 @@ export const ORDER_STATUS_META: Record<
   },
   DELIVERED: {
     label: "Livrée",
-    badgeClass: "bg-[#D1FAE5] text-[#047857] border-[#A7F3D0]"
+    badgeClass: "bg-primary-soft text-primary-hover border-primary-bright"
   },
   CANCELLED: {
     label: "Annulée",

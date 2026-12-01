@@ -3,6 +3,7 @@ import { ensureAdminApi } from "@/infrastructure/admin/adminAuth";
 import { apiError, validationError } from "@/infrastructure/api/responses";
 import { prisma } from "@/infrastructure/database/prisma";
 import { NextResponse } from "next/server";
+import { revalidateTag } from "next/cache";
 
 export const runtime = "nodejs";
 
@@ -12,6 +13,10 @@ const DEFAULT_SETTINGS = {
   supportEmail: "contact@prestigeshop.ci",
   supportPhone: "+225 07 00 00 00 00",
   defaultShippingCostXof: 2000,
+  mobileMoneyProvider: "",
+  mobileMoneyNumber: "",
+  mobileMoneyAccountName: "",
+  paymentInstructions: "",
   maintenanceMode: false,
   maintenanceMessage:
     "Notre boutique est actuellement en maintenance. Nous revenons très vite !"
@@ -59,8 +64,12 @@ export async function PATCH(request: Request) {
       update: parsed.data,
       create: { id: 1, ...parsed.data }
     });
+    revalidateTag("public-site-settings");
 
-    return NextResponse.json({ data: updated });
+    return NextResponse.json(
+      { data: updated },
+      { headers: { "Cache-Control": "no-store" } }
+    );
   } catch (err) {
     console.error("PATCH /api/v1/admin/settings failed", err);
     return apiError(

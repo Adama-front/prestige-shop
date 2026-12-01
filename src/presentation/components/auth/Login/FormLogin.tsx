@@ -122,7 +122,7 @@ const FormLogin = () => {
       <form className="space-y-5" noValidate onSubmit={handleSubmit}>
         <div className="space-y-5">
           <div>
-            <label htmlFor="username" className="mb-2 block text-sm font-semibold text-[#0F172A]">
+            <label htmlFor="username" className="mb-2 block text-sm font-semibold text-ink">
               Nom d&apos;utilisateur
             </label>
             <input
@@ -133,8 +133,8 @@ const FormLogin = () => {
               required
               aria-invalid={Boolean(formErrors.username)}
               aria-describedby={formErrors.username ? "username-error" : undefined}
-              className={`block w-full rounded-md border bg-white px-4 py-3 text-[#0F172A] placeholder:text-[#8A918B] focus:border-[#059669] focus:outline-none focus:ring-2 focus:ring-[#059669]/20 ${
-                formErrors.username ? "border-red-500" : "border-[#E2E8F0]"
+              className={`block w-full rounded-md border bg-white px-4 py-3 text-ink placeholder:text-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 ${
+                formErrors.username ? "border-red-500" : "border-line"
               }`}
               placeholder="Nom d'utilisateur"
               value={formData.username}
@@ -146,7 +146,7 @@ const FormLogin = () => {
           </div>
 
           <div>
-            <label htmlFor="password" className="mb-2 block text-sm font-semibold text-[#0F172A]">
+            <label htmlFor="password" className="mb-2 block text-sm font-semibold text-ink">
               Mot de passe
             </label>
             <input
@@ -157,8 +157,8 @@ const FormLogin = () => {
               required
               aria-invalid={Boolean(formErrors.password)}
               aria-describedby={formErrors.password ? "password-error" : undefined}
-              className={`block w-full rounded-md border bg-white px-4 py-3 text-[#0F172A] placeholder:text-[#8A918B] focus:border-[#059669] focus:outline-none focus:ring-2 focus:ring-[#059669]/20 ${
-                formErrors.password ? "border-red-500" : "border-[#E2E8F0]"
+              className={`block w-full rounded-md border bg-white px-4 py-3 text-ink placeholder:text-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 ${
+                formErrors.password ? "border-red-500" : "border-line"
               }`}
               placeholder="Mot de passe"
               value={formData.password}
@@ -174,7 +174,7 @@ const FormLogin = () => {
           <button
             type="submit"
             disabled={status === "loading" || isSubmitting}
-            className={`group relative w-full cursor-pointer flex justify-center rounded-md py-3 px-5 font-semibold text-[#0F172A] bg-[#059669] transition-colors hover:bg-[#D1FAE5] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#047857] ${
+            className={`group relative w-full cursor-pointer flex justify-center rounded-md py-3 px-5 font-semibold text-ink bg-primary transition-colors hover:bg-primary-soft focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-hover ${
               status === "loading" ? "opacity-70 cursor-not-allowed" : ""
             }`}
           >
@@ -205,7 +205,7 @@ const FormLogin = () => {
             {status === "loading" ? "Connexion en cours..." : "Se connecter"}
           </button>
           <div className="mt-4 text-right text-sm">
-            <span className="text-[#667069]">Mot de passe oublié ? Réinitialisation bientôt disponible.</span>
+            <span className="text-muted">Mot de passe oublié ? Réinitialisation bientôt disponible.</span>
           </div>
         </div>
       </form>

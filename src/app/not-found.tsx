@@ -9,14 +9,14 @@ export default function NotFound() {
 
   return (
     <div className="min-h-screen bg-white flex items-center justify-center px-4">
-      <div className="max-w-4xl mx-auto flex justify-center items-center flex-col pt-10 text-center">
+      <div className="mx-auto flex max-w-7xl flex-col items-center justify-center px-4 pt-10 text-center sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
           className="mb-8"
         >
-          <h1 className="text-9xl font-bold text-[#059669] mb-4">404</h1>
+          <h1 className="text-9xl font-bold text-primary mb-4">404</h1>
           <h2 className="text-3xl md:text-4xl font-semibold text-gray-800 mb-6">
             Oups ! Page non trouvée
           </h2>
@@ -36,7 +36,7 @@ export default function NotFound() {
           <Link href="/">
             <motion.button
               whileTap={{ scale: 0.95 }}
-              className="bg-[#059669] text-[#0F172A] px-8 py-3 cursor-pointer rounded-md font-medium hover:bg-[#047857] transition-colors duration-300"
+              className="bg-primary text-ink px-8 py-3 cursor-pointer rounded-md font-medium hover:bg-primary-hover transition-colors duration-300"
             >
               Retour à l&apos;accueil
             </motion.button>

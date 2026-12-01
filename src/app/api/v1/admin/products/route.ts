@@ -53,6 +53,7 @@ export async function GET(request: Request) {
         title: p.title,
         description: p.description,
         imageUrl: p.imageUrl,
+        images: Array.isArray(p.images) && p.images.length > 0 ? p.images : [p.imageUrl],
         priceXof: p.priceXof,
         stock: p.stock,
         isPublished: p.isPublished,
@@ -98,11 +99,19 @@ export async function POST(request: Request) {
       return apiError("category_not_found", "La catégorie sélectionnée n'existe pas.", 404);
     }
 
+    const images = parsed.data.images?.length
+      ? parsed.data.images.slice(0, 3)
+      : parsed.data.imageUrl
+        ? [parsed.data.imageUrl]
+        : [];
+    const primaryImage = parsed.data.imageUrl ?? images[0];
+
     const created = await prisma.product.create({
       data: {
         title: parsed.data.title,
         description: parsed.data.description,
-        imageUrl: parsed.data.imageUrl,
+        imageUrl: primaryImage,
+        images,
         categoryId: parsed.data.categoryId,
         priceXof: parsed.data.priceXof,
         stock: parsed.data.stock,

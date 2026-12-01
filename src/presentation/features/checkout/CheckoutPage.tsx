@@ -67,7 +67,7 @@ const CheckoutContent = () => {
             address: formData.address,
             additionalInfo: formData.additionalInfo || null
           },
-          paymentMethod: "cash_on_delivery"
+          paymentMethod: "mobile_money"
         },
         idempotencyKey.current
       );
@@ -91,14 +91,14 @@ const CheckoutContent = () => {
   if (items.length === 0) {
     return (
       <section className="bg-white text-black pt-24 pb-12">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 min-h-[60vh] flex flex-col items-center justify-center gap-5 text-center">
+        <div className="mx-auto max-w-7xl min-h-[60vh] flex flex-col items-center justify-center gap-5 text-center px-4 sm:px-6 lg:px-8">
           <motion.h1 {...scrollReveal("up", prefersReducedMotion)} className="text-2xl md:text-3xl font-bold text-gray-900">
             Votre panier est vide
           </motion.h1>
           <p className="max-w-xl text-gray-600">
             Ajoutez des produits à votre panier avant de préparer une commande.
           </p>
-          <Link href="/#products" className="bg-[#059669] text-[#0F172A] px-5 py-3 rounded-md hover:bg-[#D1FAE5] transition-colors duration-300">
+          <Link href="/#products" className="bg-primary text-ink px-5 py-3 rounded-md hover:bg-primary-soft transition-colors duration-300">
             Explorer nos produits
           </Link>
         </div>
@@ -117,7 +117,7 @@ const CheckoutContent = () => {
         />
       )}
       <section className="bg-white text-black pt-24 pb-12">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="w-full flex flex-col gap-y-6">
             <div className="flex w-full items-center justify-center">
               <motion.h2 {...scrollReveal("up", prefersReducedMotion)} className="text-2xl md:text-3xl font-bold text-gray-900">
@@ -125,7 +125,7 @@ const CheckoutContent = () => {
               </motion.h2>
             </div>
             <div className="w-full flex items-start">
-              <Link href="/cart" className="md:px-3 md:py-2 py-1.5 px-2 flex items-center gap-x-1 justify-center bg-[#059669] text-[#0F172A] duration-300 text-xs md:text-sm rounded-md hover:bg-[#D1FAE5] transition-colors">
+              <Link href="/cart" className="md:px-3 md:py-2 py-1.5 px-2 flex items-center gap-x-1 justify-center bg-primary text-ink duration-300 text-xs md:text-sm rounded-md hover:bg-primary-soft transition-colors">
                 <svg
                   className="md:w-6 md:h-6 w-5 h-5"
                   aria-hidden="true"
@@ -173,7 +173,7 @@ const CheckoutContent = () => {
                           autoComplete="given-name"
                           maxLength={80}
                           required
-                          className="w-full px-3 py-2 border border-gray-300 shadow-sm rounded-md focus:outline-none focus:ring-[#059669] focus:border-[#059669]"
+                          className="w-full px-3 py-2 border border-gray-300 shadow-sm rounded-md focus:outline-none focus:ring-primary focus:border-primary"
                         />
                       </div>
                       <div>
@@ -192,7 +192,7 @@ const CheckoutContent = () => {
                           autoComplete="family-name"
                           maxLength={80}
                           required
-                          className="w-full px-3 py-2 border border-gray-300 shadow-sm rounded-md focus:outline-none focus:ring-[#059669] focus:border-[#059669]"
+                          className="w-full px-3 py-2 border border-gray-300 shadow-sm rounded-md focus:outline-none focus:ring-primary focus:border-primary"
                         />
                       </div>
                     </div>
@@ -215,7 +215,7 @@ const CheckoutContent = () => {
                           inputMode="tel"
                           maxLength={24}
                           required
-                          className="w-full px-3 py-2 border border-gray-300 shadow-sm rounded-md focus:outline-none focus:ring-[#059669] focus:border-[#059669]"
+                          className="w-full px-3 py-2 border border-gray-300 shadow-sm rounded-md focus:outline-none focus:ring-primary focus:border-primary"
                         />
                       </div>
                       <div>
@@ -233,7 +233,7 @@ const CheckoutContent = () => {
                           onChange={handleChange}
                           inputMode="tel"
                           maxLength={24}
-                          className="w-full px-3 py-2 border border-gray-300 shadow-sm rounded-md focus:outline-none focus:ring-[#059669] focus:border-[#059669]"
+                          className="w-full px-3 py-2 border border-gray-300 shadow-sm rounded-md focus:outline-none focus:ring-primary focus:border-primary"
                         />
                       </div>
                     </div>
@@ -255,7 +255,7 @@ const CheckoutContent = () => {
                           autoComplete="address-level2"
                           maxLength={100}
                           required
-                          className="w-full px-3 py-2 border border-gray-300 shadow-sm rounded-md focus:outline-none focus:ring-[#059669] focus:border-[#059669]"
+                          className="w-full px-3 py-2 border border-gray-300 shadow-sm rounded-md focus:outline-none focus:ring-primary focus:border-primary"
                         />
                       </div>
                       <div>
@@ -274,7 +274,7 @@ const CheckoutContent = () => {
                           autoComplete="address-level3"
                           maxLength={100}
                           required
-                          className="w-full px-3 py-2 border border-gray-300 shadow-sm rounded-md focus:outline-none focus:ring-[#059669] focus:border-[#059669]"
+                          className="w-full px-3 py-2 border border-gray-300 shadow-sm rounded-md focus:outline-none focus:ring-primary focus:border-primary"
                         />
                       </div>
                     </div>
@@ -295,7 +295,7 @@ const CheckoutContent = () => {
                         autoComplete="street-address"
                         maxLength={200}
                         required
-                        className="w-full px-3 py-2 border border-gray-300 shadow-sm rounded-md focus:outline-none focus:ring-[#059669] focus:border-[#059669]"
+                        className="w-full px-3 py-2 border border-gray-300 shadow-sm rounded-md focus:outline-none focus:ring-primary focus:border-primary"
                       />
                     </div>
 
@@ -313,7 +313,7 @@ const CheckoutContent = () => {
                         onChange={handleChange}
                         maxLength={500}
                         rows={3}
-                        className="w-full px-3 py-2 border border-gray-300 shadow-sm rounded-md focus:outline-none focus:ring-[#059669] focus:border-[#059669]"
+                        className="w-full px-3 py-2 border border-gray-300 shadow-sm rounded-md focus:outline-none focus:ring-primary focus:border-primary"
                         placeholder="Instructions de livraison, points de repère, etc."
                       />
                     </div>
@@ -322,7 +322,7 @@ const CheckoutContent = () => {
                       <button
                         type="submit"
                         disabled={isSubmitting}
-                        className="w-full bg-[#059669] text-[#0F172A] py-3 px-4 rounded-md cursor-pointer hover:bg-[#D1FAE5] transition-colors duration-300 disabled:cursor-not-allowed disabled:opacity-60"
+                        className="w-full bg-primary text-ink py-3 px-4 rounded-md cursor-pointer hover:bg-primary-soft transition-colors duration-300 disabled:cursor-not-allowed disabled:opacity-60"
                       >
                         {isSubmitting ? "Commande en cours…" : "Confirmer la commande"}
                       </button>
@@ -360,8 +360,9 @@ const CheckoutContent = () => {
                           Commande non envoyée
                         </p>
                         <p className="text-sm text-yellow-600 mt-1">
-                          Le paiement se fera à la livraison. Le total final est
-                          calculé par le serveur au moment de la confirmation.
+                          La responsable validera d’abord votre commande. Vous
+                          réglerez ensuite par Mobile Money avant l’expédition.
+                          Le total est calculé par le serveur.
                         </p>
                       </div>
                     </div>
@@ -388,7 +389,7 @@ const CheckoutContent = () => {
                               <div className="w-full">
                                 <Link
                                   href={`/products/${item.id}`}
-                                  className="text-sm font-medium text-gray-900 hover:text-[#059669] duration-300 transition-colors"
+                                  className="text-sm font-medium text-gray-900 hover:text-primary duration-300 transition-colors"
                                 >
                                   {item.name.split(" ").slice(0, 4).join(" ") +
                                     (item.name.split(" ").length > 3
@@ -442,7 +443,7 @@ const CheckoutContent = () => {
                           <span className="text-base font-semibold text-gray-900">
                             Total
                           </span>
-                          <span className="text-base font-semibold text-[#059669]">
+                          <span className="text-base font-semibold text-primary">
                             {formatXof(calculateTotal())}
                           </span>
                         </div>
